@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Biblia de las esferas de influencia</title>
+<link rel="icon" href="icono.png">
+<meta name="description" content="Lee la Biblia en línea con las siete esferas de la sociedad marcadas en color, el texto hebreo y griego, el diccionario Strong y el contexto histórico.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&display=swap">
+<style>
+:root{--bg:#fffdf8;--tx:#222;--mut:#666;--card:#fff;--bd:#e5e0d4}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1c1a;--tx:#eee;--mut:#aaa;--card:#2a2926;--bd:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,serif}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:6px 8px}
+#bar{flex-wrap:nowrap;gap:4px;align-items:center}#bar select{min-width:0;flex:1;font-size:13px;padding:6px 2px 6px 5px}#bar button{flex:none;padding:6px 7px;font-size:13px;min-width:0}#bar #mn{font-size:16px;padding:6px 7px}#bar #bk{flex:1 1 0;font-size:12px;padding:6px 0 6px 4px}#bar #ch{flex:0 0 61px;font-size:12px;padding:6px 0 6px 3px}#bar #vs{flex:0 0 52px;max-width:none;font-size:13px;font-weight:700;padding:6px 0 6px 3px;background:#fff8e1;border:1.5px solid #c9a227}
+#menu{display:none;position:fixed;top:48px;left:8px;z-index:20;background:var(--card);border:1px solid var(--bd);border-radius:12px;box-shadow:0 6px 20px #0004;padding:6px}
+#menu.show{display:block}#menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 14px;font-size:16px}
+#leg{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 10px}
+.topnav{display:flex;justify-content:space-between;gap:6px;margin:6px 0 0}.topnav button{font-size:14px;padding:5px 9px}
+#es{flex:1;min-width:0;background:#f3ead0;color:#333;font-weight:bold;font-size:13px}
+body,main{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#estudio{display:none}
+#text{padding-bottom:45vh}.v{scroll-margin-top:150px}.v.flash{animation:fl 2.2s ease}@keyframes fl{0%,60%{background:rgba(201,162,39,.35)}100%{background:transparent}}
+.v.sel{background:rgba(201,162,39,.28);border-radius:6px;outline:2px solid #c9a227}
+#sbar{position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--card);border-top:2px solid #c9a227;padding:10px;display:none;gap:8px;align-items:center;box-shadow:0 -6px 20px rgba(0,0,0,.3)}#sbar.show{display:flex}
+#sbar span{flex:1;font-weight:bold;font-size:15px}#sbar button{padding:10px 14px;font-size:15px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:inherit}#sbar .go{background:#1f3d2b;color:#f1d27a;font-weight:bold}
+#mn{background:linear-gradient(145deg,#1f3d2b,#0f2418)!important;border:2px solid #c9a227!important;display:flex;align-items:center;justify-content:center}#fab3{position:fixed;right:24px;bottom:152px;width:46px;height:46px;border-radius:50%;border:2px solid #c9a227;background:linear-gradient(145deg,#1f3d2b,#0f2418);padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:30}#fab3:active{transform:scale(.9)}
+#fab2{position:fixed;right:24px;bottom:96px;width:46px;height:46px;border-radius:50%;border:2px solid #c9a227;background:linear-gradient(145deg,#1f3d2b,#0f2418);color:#f1d27a;font-size:20px;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:30}
+body.selm #fab,body.selm #fab2,body.selm #fab3,body.shon #fab,body.shon #fab2,body.shon #fab3{display:none}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;z-index:60;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none}#toast.show{opacity:1}
+.nbtn{width:100%;padding:12px;margin:6px 0;font-size:16px;border-radius:10px;border:2px solid #c9a227;background:transparent;color:inherit;font-weight:bold}
+.nf{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:8px 0;background:var(--card)}.nf .row select{flex:1;min-width:0;padding:6px}.nf textarea{margin-top:8px;min-height:110px}
+.nt .ed{float:right;font-size:13px;padding:4px 8px;margin-left:6px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:inherit}
+.ilw{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .4s ease,opacity .35s ease}.ilw.open{grid-template-rows:1fr;opacity:1}.ilw>.in{overflow:hidden;min-height:0}
+.v sup{cursor:pointer;background:var(--bd);border-radius:8px;padding:1px 5px;margin-right:3px;font-weight:bold}.v sup:active{transform:scale(1.25)}
+#fab{position:fixed;right:16px;bottom:22px;width:62px;height:62px;border-radius:50%;border:2px solid #c9a227;background:linear-gradient(145deg,#1f3d2b,#0f2418);color:#f1d27a;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;transition:transform .25s,background .3s}
+#fab span{font-size:20px;font-weight:bold}#fab small{font-size:9px;margin-top:3px}#fab:active{transform:scale(.9)}#fab.on{background:linear-gradient(145deg,#c9a227,#8a6d12);color:#fff;transform:rotate(360deg)}#fab.on small,#fab.on span{transform:rotate(-360deg)}
+.il{direction:rtl;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px;padding:8px;border:1px dashed var(--bd);border-radius:10px;background:var(--card)}
+.il .w{direction:ltr;text-align:center;min-width:62px;max-width:100%;box-sizing:border-box;padding:4px 6px;border:1px solid var(--bd);border-radius:8px}
+.il.gr{direction:ltr}.il.gr .he{direction:ltr;font-family:"Gentium Plus","Times New Roman","Noto Serif",serif;font-size:21px}.il .he{direction:rtl;overflow-wrap:anywhere;font-size:22px;line-height:1.3;font-family:"SBL Hebrew","Ezra SIL","Times New Roman",serif}
+.il .tl{font-size:11px;color:var(--mut);font-style:italic}.il .gl{font-size:13px;line-height:1.2;overflow-wrap:anywhere}.il .st{font-size:10px;color:var(--mut)}
+.il .gl.en{font-style:italic;color:var(--mut)}.il .w{cursor:pointer}.il .w:active{background:var(--bd)}
+#dp{position:fixed;left:0;right:0;bottom:0;max-height:70vh;overflow:auto;background:var(--bg,#fff);color:inherit;border-top:2px solid var(--bd);box-shadow:0 -6px 20px rgba(0,0,0,.25);padding:14px 16px 22px;z-index:50;display:none;user-select:text}
+#sd{position:fixed;inset:0;background:var(--bg,#fff);color:inherit;z-index:40;display:none;flex-direction:column}#sd.show{display:flex}
+#sd .top{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--bd);align-items:center}#sd input{flex:1;font-size:17px;padding:8px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:inherit}
+#sd .tabs{display:flex;gap:6px;padding:6px 10px}#sd .tabs button{flex:1;padding:8px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:inherit;font-size:15px}#sd .tabs button.on{background:var(--bd);font-weight:bold}
+#sdl{flex:1;overflow:auto;padding:4px 10px 20px}#sdl .r{padding:9px 4px;border-bottom:1px solid var(--bd)}#sdl .r b{font-size:18px}#sdl .r small{color:var(--mut);display:block;margin-top:2px}#sdl .mas{width:100%;padding:12px;margin-top:8px}
+#dp.show{display:block}#dp h2{margin:0 0 2px;font-size:30px;font-family:"SBL Hebrew","Ezra SIL","Times New Roman",serif}
+#dp .x{position:absolute;right:10px;top:8px;font-size:22px;background:none;border:0;color:inherit}
+#dp .lg{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bd);margin-right:6px}
+#dp .k{font-weight:bold;margin-top:10px;font-size:13px;color:var(--mut)}#dp p{margin:2px 0;font-size:16px;line-height:1.4}
+.ilmsg{font-size:13px;color:var(--mut);margin:4px 0 12px;padding:8px;border:1px dashed var(--bd);border-radius:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.tabs .chip{white-space:normal}.tabs .chip.act{border-color:#333;font-weight:bold}
+.met{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:10px 12px;margin:10px 0;line-height:1.5}
+details.bk{border:1px solid var(--bd);border-radius:10px;margin:6px 0;background:var(--card)}details.bk>summary{padding:10px 12px;cursor:pointer;font-weight:bold}
+.en{border-top:1px solid var(--bd);padding:10px 12px;cursor:pointer}.en b{display:block}.en i{color:var(--mut)}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+select,button{font:inherit;font-size:15px;padding:6px 9px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+button{cursor:pointer}
+.chip{flex:none;font-size:13px;padding:5px 10px;border-radius:14px;border:2px solid transparent;color:#222;cursor:pointer;white-space:nowrap}
+.chip.off{opacity:.35;text-decoration:line-through}
+main{max-width:720px;margin:0 auto;padding:12px 14px 120px}
+h1{font-size:24px;margin:8px 0}
+.v{line-height:1.65;margin:0 0 6px;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.v sup{font-size:11px;color:var(--mut);margin-right:3px;font-weight:bold}
+mark{color:#222;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.off{background:transparent!important;color:inherit;cursor:text}
+.hasnote::after{content:" 📝"}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+
+#text{position:relative;padding-left:60px}
+.trow{position:sticky;top:var(--hh,96px);z-index:4;background:var(--bg);display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px -60px;padding:3px 8px 3px 8px}.trow h1{margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:24px}
+.cb{display:flex;gap:5px;flex:none;align-items:center}.cb .cl{font-size:13px;color:#8a6d10;font-weight:bold}@media(prefers-color-scheme:dark){.cb .cl{color:#e3c15a}}.cb button{font:inherit;font-size:13px;padding:5px 9px;border-radius:14px;border:1px solid #c9a227;background:transparent;color:#8a6d10;white-space:nowrap}
+@media(prefers-color-scheme:dark){.cb button{color:#e3c15a}}
+#gut{position:absolute;left:3px;top:0;width:52px;height:0;pointer-events:none}
+.gi{position:absolute;left:0;width:26px;height:26px;border-radius:50%;pointer-events:auto;box-shadow:0 0 0 2px #c9a227;box-sizing:border-box}
+.gi i{position:absolute;inset:0;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
+.gb{position:absolute;left:12px;width:3px;border-radius:2px}
+#lm{position:fixed;inset:0;background:#0007;z-index:70;display:none;align-items:center;justify-content:center}#lm.show{display:flex}
+#lm .bx{background:var(--card);color:var(--tx);border-radius:16px;padding:16px;width:min(78vw,300px);box-shadow:0 10px 40px #0006}
+#lm h3{margin:0 0 10px;font-size:17px;text-align:center}
+#lm button{display:block;width:100%;margin:7px 0;padding:13px;font:inherit;font-size:17px;border-radius:12px;border:1px solid var(--bd);background:transparent;color:inherit}
+#lm button small{display:block;font-size:12px;color:var(--mut)}#lm button.on{border:2px solid #c9a227;background:rgba(201,162,39,.15);font-weight:bold}
+#cx{position:fixed;inset:0;background:var(--bg);color:inherit;z-index:45;display:none;flex-direction:column}#cx.show{display:flex}
+#cx .top{display:flex;gap:6px;padding:10px;border-bottom:1px solid var(--bd);align-items:center}#cx .top b{flex:1;font-size:17px}
+#cx .top button{font-size:22px;background:none;border:0;color:inherit}
+#cx .tabs{display:flex;gap:6px;padding:6px 10px}#cx .tabs button{flex:1;padding:8px 2px;border:1px solid var(--bd);border-radius:8px;background:transparent;color:inherit;font-size:15px;font-family:inherit}#cx .tabs button.on{background:#c9a227;color:#222;font-weight:bold;border-color:#c9a227}
+#cxb{flex:1;overflow:auto;padding:6px 14px 40px;line-height:1.55}
+#cxb .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a07f12;margin:14px 0 2px;font-weight:bold}#cxb p{margin:2px 0 6px}
+#cxb .ch{display:inline-block;padding:3px 9px;margin:2px 3px 2px 0;border:1px solid var(--bd);border-radius:12px;font-size:14px}
+#cxb .sec{padding:6px 8px;border-left:3px solid var(--bd);margin:4px 0}#cxb .sec.cur{border-left-color:#c9a227;background:rgba(201,162,39,.14)}
+#cxb .nv{display:flex;gap:8px;margin:10px 0}#cxb .nv button,#cxb select{flex:1;padding:9px;font:inherit;font-size:15px;border:1px solid var(--bd);border-radius:10px;background:transparent;color:inherit}
+#cxb .es{display:flex;gap:12px;align-items:flex-start;padding:10px;margin:8px 0;border-radius:12px;border:1px solid var(--bd)}#cxb .es .ei{flex:none;width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 2px #c9a227;display:flex;align-items:center;justify-content:center}#cxb .es .ei i{width:30px;height:30px;background:#111;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}#cxb .es b{font-size:16px}#cxb .es p{margin:2px 0 0;font-size:15px}
+#cxb .vt{font-style:italic;padding:8px 10px;background:rgba(201,162,39,.1);border-radius:10px;margin:8px 0}
+#sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:4px solid #ccc;border-radius:16px 16px 0 0;padding:14px 16px 18px;box-shadow:0 -6px 24px #0005;transform:translateY(110%);transition:transform .2s;max-height:75vh;overflow:auto;z-index:9}
+#sheet.show{transform:none}
+#sheet .tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:14px;font-weight:bold;color:#222}
+#sheet p{margin:10px 0;line-height:1.5}
+#text .lit{padding:6px 10px;margin:6px 0 2px;background:rgba(201,162,39,.12);border-radius:8px;font-size:15px;line-height:1.4}#text .ilmsg{font-size:12px}#sheet .k2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a07d10;font-weight:bold;margin-top:12px}#sheet .ask{font-style:italic;border-left:3px solid #c9a227;padding-left:10px}#sheet .cita{font-style:italic;color:var(--mut)}
+textarea{width:100%;min-height:80px;font:inherit;font-size:16px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.x{float:right}
+#portada{position:fixed;inset:0;z-index:50;background:#1b3626;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+#portada img{max-width:100%;max-height:100%;object-fit:contain;width:auto;height:auto;flex:1;min-height:0}
+#portada span{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#e8d9a0;font-size:15px;text-shadow:0 1px 4px #000}
+#portada.off{display:none}
+#notes,#info{display:none}
+.nt{border:1px solid var(--bd);border-radius:10px;padding:10px;margin:8px 0;background:var(--card);cursor:pointer}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<style id="web">:root{--oro:#c9a227;--orotx:#7d6208;--sobre:#f6f0df}
+@media(prefers-color-scheme:dark){:root{--orotx:#dcbb52;--sobre:#292823}}
+body{font-size:17px}
+h1,#libros h2,#vacio h2{font-family:'Goudy Bookletter 1911',Georgia,serif;font-weight:400}
+a{color:var(--orotx)}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.arriba{display:flex;align-items:center;gap:16px;padding:0 24px;background:var(--sobre);border-bottom:1px solid var(--bd)}
+#menu{display:flex;position:static;flex:1;min-width:0;gap:24px;padding:0;border:0;border-radius:0;box-shadow:none;background:none;overflow-x:auto;scrollbar-width:none}
+#menu a{color:var(--tx);text-decoration:none;white-space:nowrap;padding:12px 0 10px;border-bottom:3px solid transparent;font-size:16px}
+#menu #es{flex:none;background:none;color:var(--tx);font-weight:400}
+#menu #es[aria-current]{font-weight:bold}
+#menu a:hover{border-color:var(--bd)}
+#menu a[aria-current]{border-color:var(--oro);font-weight:bold}
+.idi{flex:none;padding:7px 0}
+.idi label{display:flex;align-items:center;gap:5px;font-size:14px;margin-bottom:3px;color:var(--orotx);font-weight:bold;white-space:nowrap}
+#idioma{width:100%;border-radius:6px;padding:5px 8px}
+.marco{display:grid;grid-template-columns:1fr;max-width:1380px;margin:0 auto}
+main{max-width:none;margin:0;padding:0 24px 48px;min-width:0}
+header{padding:12px 0;margin-bottom:14px}
+body:not([data-v=leer]) header,body:not([data-v=leer]) #sigue{display:none}
+#bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#bar select,#bar button,#bar #bk,#bar #ch,#bar #vs{flex:none;font-size:15px;font-weight:400;padding:7px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx)}
+#bar button:hover,#bar select:hover{border-color:var(--oro)}
+#bar .der,#topnav{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+#bar .der{margin-left:auto}
+#bar #fab,#bar #fab2,#fab,#fab2{position:static;width:auto;height:auto;box-shadow:none;display:block;line-height:inherit;transform:none;transition:none}
+#bar #fab[aria-pressed=true]{background:#1f3d2b;color:#f1d27a;border-color:#1f3d2b}
+#text{padding:0 0 8px 78px;max-width:800px;margin:0 auto}
+#gut{left:2px;width:62px}
+.gi{box-shadow:0 0 0 1.5px var(--oro)}
+.gb{width:2px}
+.trow{position:static;margin-left:0;padding:0 0 8px}
+.trow h1{font-size:38px;white-space:normal}
+.cb button{border-radius:6px;font-size:15px;padding:6px 12px}
+.v{text-align:left;hyphens:manual;-webkit-hyphens:manual;line-height:1.75;margin-bottom:9px}
+.il .w:hover{border-color:var(--oro)}
+#sigue{display:flex;justify-content:space-between;gap:20px;max-width:800px;margin:18px auto 0;padding:18px 0 0 78px;border-top:1px solid var(--bd)}
+#libros{display:none}
+#libros h2{font-size:21px;margin:20px 0 6px}
+#libros h2:first-child{margin-top:0}
+#libros summary{cursor:pointer;padding:5px 0;font-size:16px;list-style:none}
+#libros summary::-webkit-details-marker{display:none}
+#libros summary:hover{color:var(--orotx)}
+#libros details[open]>summary{font-weight:bold}
+.caps{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin:2px 0 10px}
+.caps a{text-align:center;text-decoration:none;color:var(--tx);font-size:14px;padding:5px 0;border-radius:4px}
+.caps a:hover{background:var(--bd)}
+.caps a[aria-current]{background:#1f3d2b;color:#f1d27a}
+#vacio{display:none}
+#vacio h2{font-size:26px;margin:0 0 8px}
+#vacio h3{font-size:16px;margin:26px 0 8px}
+#vacio p{margin:0;line-height:1.55}
+#vacio a{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;padding:6px 0;font-size:16px}
+#vacio a:hover{text-decoration:underline}
+#vacio i{flex:none;width:20px;height:20px;border-radius:4px}
+/* secciones */
+#notes,#info,#help,#estudio,#sd,#cx{max-width:860px;margin:0 auto;padding-top:30px}
+main h1{font-size:38px;line-height:1.15;text-align:left!important}
+#sd,#cx{position:static;display:none;background:none}
+#text{display:block}
+#sd .top,#sd .tabs,#cx .tabs{padding:0 0 10px;border:0}
+#sd input{font-size:17px;padding:11px 14px;background:var(--card)}
+#sd .tabs button,#cx .tabs button{flex:none;padding:8px 18px;border-radius:6px}
+#sdl,#cxb{overflow:visible;padding:0}
+#sdl .r{cursor:pointer;padding:10px 6px}
+#sdl .r:hover{background:var(--sobre)}
+#info p,#help p{text-align:left!important}
+#sbar{justify-content:center}
+#sbar span{flex:none;margin-right:14px}
+#toast{border-radius:6px;bottom:80px}
+@media(min-width:1100px){
+.marco{grid-template-columns:230px minmax(0,1fr) 310px}
+#libros,#lado{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:22px 20px 40px 24px;scrollbar-width:thin}
+#libros{display:block;border-right:1px solid var(--bd)}
+#lado{border-left:1px solid var(--bd);padding:22px 24px 40px 22px}
+#bar #bk{display:none}
+body:not([data-v=leer]) .marco{grid-template-columns:minmax(0,1fr)}
+body:not([data-v=leer]) #libros,body:not([data-v=leer]) #lado{display:none}
+body[data-v=diccionario] .marco{grid-template-columns:minmax(0,1fr) 380px}
+body[data-v=diccionario] #lado{display:block}
+body[data-v=diccionario] #vacio{display:none!important}
+#lado #sheet,#lado #dp{position:static;display:none;transform:none;transition:none;max-height:none;overflow:visible;box-shadow:none;border-radius:0;background:none;padding:0;border-top:0}
+#lado #sheet.show,#lado #dp.show{display:block}
+#lado #dp .x{position:static;float:right}
+#lado:not(:has(.show)) #vacio{display:block}
+}
+@media(max-width:1099px){
+#sheet,#dp{left:50%;right:auto;width:min(100%,640px);max-height:60vh}
+#sheet{transform:translate(-50%,110%)}#sheet.show{transform:translate(-50%,0)}#dp{transform:translateX(-50%)}
+}
+@media(max-width:640px){
+.arriba{padding:0 12px;gap:10px}#menu{gap:18px}#menu a{padding:10px 0 8px;font-size:15px}
+main{padding:0 14px 40px}header{padding:8px 0}
+#bar{gap:6px}#bar #bk{flex:1;min-width:0}#bar .der{margin-left:0;flex:1 0 100%;gap:6px}#bar #fab2{flex:1}
+#bar button{padding:7px 8px;font-size:14px}
+#topnav{display:none}
+#text{padding-left:62px}#sigue{padding-left:0}#gut{left:0}
+.trow{margin-left:-62px}#gut{left:2px}
+.trow h1,main h1{font-size:30px}
+}
+</style>
+<div class="arriba"><nav id="menu" aria-label="Secciones"><a id="m-leer" href="#leer">Leer</a><a id="es" href="#estudio/1">Estudio por esfera</a><a id="m-ctx" href="#contexto">Contexto Histórico</a><a id="m-sd" href="#diccionario">Diccionario Strong</a><a id="m-notas" href="#notas">Mis notas</a><a id="m-help" href="#ayuda">Ayuda</a><a id="m-info" href="#info">Información</a></nav><div class="idi"><label for="idioma"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.5 7.5h15M4.5 16.5h15"/></svg><span id="lidi">Cambiar idioma</span></label><select id="idioma"></select></div></div>
+<div class="marco">
+<aside id="libros" aria-label="Libros"></aside>
+<main>
+  <header><div id="bar"><select id="bk" aria-label="Libro"></select><select id="ch" aria-label="Capítulo"></select><select id="vs" aria-label="Versículo"></select><span id="topnav"><button id="pv">← Ant.</button><button id="nx">Sig. →</button></span><span class="der"><button id="fab"></button><button id="fab2"></button><button id="fm" aria-label="Letra más pequeña">A−</button><button id="fp" aria-label="Letra más grande">A+</button></span></div></header>
+  <div id="text">Cargando la Biblia…</div>
+  <nav id="sigue" aria-label="Capítulos"></nav>
+  <div id="notes"></div><div id="info"></div><div id="help"></div><div id="estudio"></div>
+  <div id="sd"><h1 id="sdt"></h1><div class="top"><input id="sdq" type="search" autocomplete="off"></div><div class="tabs"><button id="sdh" class="on"></button><button id="sdg"></button></div><div id="sdl"></div></div>
+  <div id="cx"><h1 id="cxt"></h1><div class="tabs"><button id="cxt1"></button><button id="cxt2"></button><button id="cxt3"></button><button id="cxt4"></button></div><div id="cxb"></div></div>
+</main>
+<aside id="lado"><div id="vacio"></div><div id="sheet" role="region"></div><div id="dp" role="region"><button class="x" id="dpx" aria-label="✕">✕</button><div id="dpb"></div></div></aside>
+</div>
+<div id="sbar"><span id="scnt"></span><button id="scp">Copiar</button><button class="go" id="ssh">Compartir</button><button id="sx">✕</button></div><div id="toast" role="status"></div>
+<script>
+const SPH={"es":{"h":["¿Por qué está en esta esfera?","¿Qué es esta esfera?","Para pensar y orar"],"what":[null,"La Familia es el primer lugar donde Dios formó a las personas: el hogar, el matrimonio, los padres y los hijos. Allí se aprende el amor, la fe y los valores.","La Iglesia es el pueblo de Dios: la adoración, la oración, la enseñanza de la Palabra, los sacerdotes y pastores, y el servicio a los demás.","La Educación es todo lo que enseña y forma el carácter y la mente: la sabiduría, el aprendizaje, los maestros y la transmisión de la verdad de generación en generación.","Los Medios de comunicación son todo lo que lleva un mensaje a muchas personas: la palabra hablada y escrita, los mensajeros, los profetas, los escribas y las cartas.","El Gobierno es la autoridad que ordena la sociedad: reyes, jueces, leyes, ejércitos y líderes, y cómo se usa la justicia y el poder.","Las Artes y los deportes son la creatividad, la música, la danza, la belleza, la celebración y la disciplina del cuerpo.","El Comercio y la ciencia son el trabajo, la economía, la agricultura, la medicina, la construcción y el estudio de la creación."],"ask":[null,"¿Cómo puedo hoy honrar a Dios en mi hogar con lo que acabo de leer?","¿Qué me enseña este texto sobre cómo adorar y servir a Dios junto con su pueblo?","¿Qué verdad de este texto debo aprender y enseñar a otros, empezando por mi casa?","¿Qué mensaje estoy llevando yo con mis palabras y con lo que comparto? ¿Refleja la verdad de Dios?","¿Cómo puedo orar por mis autoridades y ser un buen ejemplo de justicia donde estoy?","¿Cómo puedo usar mis talentos y mi tiempo libre para glorificar a Dios?","¿Cómo puedo hacer mi trabajo y manejar mi dinero de una manera que honre a Dios?"]},"en":{"h":["Why is this in this sphere?","What is this sphere?","To think about and pray"],"what":[null,"The Family is the first place where God formed people: the home, marriage, parents and children. There we learn love, faith and values.","The Church is the people of God: worship, prayer, teaching the Word, priests and pastors, and serving others.","Education is everything that teaches and shapes character and mind: wisdom, learning, teachers and passing truth from one generation to the next.","Media is everything that carries a message to many people: the spoken and written word, messengers, prophets, scribes and letters.","Government is the authority that orders society: kings, judges, laws, armies and leaders, and how justice and power are used.","Arts and Sports are creativity, music, dance, beauty, celebration and the discipline of the body.","Business and Science are work, the economy, farming, medicine, building and the study of creation."],"ask":[null,"How can I honor God in my home today with what I just read?","What does this text teach me about worshiping and serving God together with his people?","What truth in this text must I learn and teach to others, starting at home?","What message am I carrying with my words and with what I share? Does it reflect God’s truth?","How can I pray for my authorities and set an example of justice where I am?","How can I use my talents and free time to glorify God?","How can I do my work and handle my money in a way that honors God?"]},"pt":{"h":["Por que está nesta esfera?","O que é esta esfera?","Para pensar e orar"],"what":[null,"A Família é o primeiro lugar onde Deus formou as pessoas: o lar, o casamento, os pais e os filhos. Ali se aprendem o amor, a fé e os valores.","A Igreja é o povo de Deus: a adoração, a oração, o ensino da Palavra, os sacerdotes e pastores, e o serviço aos outros.","A Educação é tudo o que ensina e forma o caráter e a mente: a sabedoria, o aprendizado, os mestres e a transmissão da verdade de geração em geração.","A Mídia é tudo o que leva uma mensagem a muitas pessoas: a palavra falada e escrita, os mensageiros, os profetas, os escribas e as cartas.","O Governo é a autoridade que ordena a sociedade: reis, juízes, leis, exércitos e líderes, e como se usam a justiça e o poder.","As Artes e os esportes são a criatividade, a música, a dança, a beleza, a celebração e a disciplina do corpo.","O Comércio e a ciência são o trabalho, a economia, a agricultura, a medicina, a construção e o estudo da criação."],"ask":[null,"Como posso honrar a Deus hoje em meu lar com o que acabei de ler?","O que este texto me ensina sobre adorar e servir a Deus junto com o seu povo?","Que verdade deste texto devo aprender e ensinar a outros, começando em casa?","Que mensagem estou levando com as minhas palavras e com o que compartilho? Ela reflete a verdade de Deus?","Como posso orar pelas minhas autoridades e dar exemplo de justiça onde estou?","Como posso usar meus talentos e meu tempo livre para glorificar a Deus?","Como posso fazer meu trabalho e cuidar do meu dinheiro de um modo que honre a Deus?"]}};
+const ESF=[null,
+ {n:'Familia (Hogar)',c:'#FFD1DC'},{n:'Iglesia (Religión)',c:'#DCD0FF'},{n:'Educación',c:'#FFF4B0'},
+ {n:'Medios de comunicación',c:'#C4EFF5'},{n:'Gobierno (Política)',c:'#FFD8B1'},{n:'Artes y deportes',c:'#CBF3C2'},{n:'Comercio y ciencia',c:'#C6DAF7'}];
+let PV=0,SELMODE=false,SEL=new Set(),INT=false,IL={},D=null,B=0,C=0,off=new Set(),fs=19,notes={},cur=null;
+const $=i=>document.getElementById(i);
+let LANG='es';try{const _l=localStorage.getItem('b7l');LANG=_l==='en'||_l==='pt'||_l==='pd'?_l:'es'}catch(e){}
+const KN=["Génesis", "Éxodo", "Levítico", "Números", "Deuteronomio", "Josué", "Jueces", "Rut", "1 Samuel", "2 Samuel", "1 Reyes", "2 Reyes", "1 Crónicas", "2 Crónicas", "Esdras", "Nehemías", "Ester", "Job", "Salmos", "Proverbios", "Eclesiastés", "Cantares", "Isaías", "Jeremías", "Lamentaciones", "Ezequiel", "Daniel", "Oseas", "Joel", "Amós", "Abdías", "Jonás", "Miqueas", "Nahúm", "Habacuc", "Sofonías", "Hageo", "Zacarías", "Malaquías", "Mateo", "Marcos", "Lucas", "Juan", "Hechos", "Romanos", "1 Corintios", "2 Corintios", "Gálatas", "Efesios", "Filipenses", "Colosenses", "1 Tesalonicenses", "2 Tesalonicenses", "1 Timoteo", "2 Timoteo", "Tito", "Filemón", "Hebreos", "Santiago", "1 Pedro", "2 Pedro", "1 Juan", "2 Juan", "3 Juan", "Judas", "Apocalipsis"];
+const ESN_ES=[null,'Familia (Hogar)','Iglesia (Religión)','Educación','Medios de comunicación','Gobierno (Política)','Artes y deportes','Comercio y ciencia'];
+const ESN_EN=[null,'Family (Home)','Church (Religion)','Education','Media','Government (Politics)','Arts & Sports','Business & Science'];
+const UI_EN={'Cargando la Biblia…':'Loading the Bible…','Toca para entrar':'Tap to enter','Menú':'Menu','Libro':'Book','Capítulo':'Chapter','Versículo':'Verse','← Ant.':'← Prev.','Sig. →':'Next →','Estudio por esfera':'Study by sphere','Buscar: número (H430, G26) o palabra (amor)':'Search: number (H430, G26) or word (love)','Hebreo / Arameo':'Hebrew / Aramaic','Griego':'Greek','Copiar':'Copy','Compartir':'Share','📝 Mis notas':'📝 My notes','📖 Diccionario Strong':"📖 Strong's Dictionary",'ℹ️ Información':'ℹ️ Information','Letra más pequeña':'Smaller text','Letra más grande':'Larger text',
+'Cap ':'Ch ','v. ':'v. ','ocultar':'hide','original':'original','Título del salmo (original)':'Psalm title (original)','Haz clic en el número para ver el original':'Click the number to see the original','Haz clic en los versículos que quieras compartir':'Click the verses you want to share','Haz clic en los versículos':'Click the verses','versículo':'verse','versículos':'verses','Primero haz clic en un versículo':'First click a verse','Copiado':'Copied','Texto copiado':'Text copied',
+'En este capítulo se habló de: ':'This chapter touched on: ','ninguna esfera marcada':'no sphere marked','Escribe lo que Dios te muestra…':'Write what God shows you…','Mi estudio / devocional:':'My study / devotional:',
+'No se encontró nada.':'Nothing found.','Ver más (':'Show more (',' restantes)':' remaining)','hebreo':'Hebrew','arameo':'Aramaic','griego':'Greek','se pronuncia: ':'pronounced: ','Significado breve':'Short meaning','Definición completa (Strong en español)':"Strong's definition",'Origen de la palabra':'Word origin','Sin entrada en el diccionario.':'No dictionary entry.','Traducciones en la Biblia King James':'Renderings in the King James Bible',
+'Estudio por esfera':'Study by sphere',' textos desde Génesis hasta Apocalipsis.':' texts from Genesis to Revelation.','Método inductivo: primero ':'Inductive method: first ','OBSERVAR':'OBSERVE',' (qué dice), luego ':' (what it says), then ','INTERPRETAR':'INTERPRET',' (qué significa) y al final ':' (what it means) and finally ','APLICAR':'APPLY',' (qué haré). Lee cada texto con estas preguntas:':' (what I will do). Read each text with these questions:','Observar:':'Observe:','Interpretar:':'Interpret:','Aplicar:':'Apply:','Mi resumen de esta esfera:':'My summary of this sphere:','Escribe lo que Dios te muestra en esta esfera…':'Write what God shows you in this sphere…','Haz clic en un libro para ver sus textos. Haz clic en un texto para leerlo en su capítulo.':'Click a book to see its texts. Click a text to read it in its chapter.',
+'Mis notas':'My notes','＋ Añadir nota':'＋ Add note','✎ Editar':'✎ Edit','Aún no tienes notas. Haz clic en “Añadir nota” o un texto de color en la lectura.':'You have no notes yet. Click “Add note” or a colored text while reading.','Editar nota':'Edit note','Nueva nota':'New note','Escribe tu nota o devocional…':'Write your note or devotional…','Guardar':'Save','Borrar':'Delete','Cancelar':'Cancel','Nota borrada':'Note deleted','Escribe algo primero':'Write something first','Nota guardada':'Note saved',
+'Información':'Information','Biblia de las esferas de influencia':'Bible of the Spheres of Influence','Proyecto DESPERTAR · Reina Valera 1960':'DESPERTAR Project · King James Version','Haz clic en un color para mostrarlo u ocultarlo en el texto.':'Click a color to show or hide it in the text.','Misioneros a tiempo integral sirviendo en Bolivia y las naciones.':'Full-time missionaries serving in Bolivia and the nations.','Las siete esferas':'The seven spheres','(RVR1960)':'(KJV)','🌐 Idioma: Español':'🌐 Language: English','Compartir versículos':'Share verses'};
+function T(s){return LANG==='en'?(UI_EN[s]||s):LANG==='pt'?(UI_PT[s]||s):LANG==='pd'?(UI_PD[s]||s):s}
+const GUIA_EN={1:['Who makes up the family or household in this text, and what do they do?','What does God teach about marriage, children or inheritance?','What concrete change will I make today in my home?'],
+2:["What do God's people, their priesthood or their worship do in this text?",'What does it say about worship, prayer, teaching or service?','How should I serve the Church based on this?'],
+3:['Who teaches and who learns? What is taught?','What principle of wisdom or formation does it reveal?','What must I learn or teach others this week?'],
+4:['What word, message or news is communicated, and to whom?','What truth is announced or what lie is denounced?','What will I communicate with my voice and my networks?'],
+5:['What authority governs here: king, judge, law or nation?','What does God teach about justice and leadership?','How can I pray and act for my city and my nation?'],
+6:['What art, music, feast or competition appears?','What does it reveal about the creativity and joy God gives?','What creative gift will I use for His glory?'],
+7:['What work, wealth, business, science or creation is mentioned?','What principle does God teach about work and possessions?','How will I better steward what God entrusted to me?']};
+const PRE_EN={b:'in',c:'and',d:'the',k:'as',l:'to',m:'from',S:'that'};
+let DEN=null,CTX='',HASM=0;const SOON_EN='The sphere highlights and study notes in English are being added book by book. The King James text, interlinear and dictionary are complete.';
+const UI_PT={"Cargando la Biblia…": "Carregando a Bíblia…", "Toca para entrar": "Toque para entrar", "Menú": "Menu", "Libro": "Livro", "Capítulo": "Capítulo", "Versículo": "Versículo", "← Ant.": "← Ant.", "Sig. →": "Próx. →", "Estudio por esfera": "Estudo por esfera", "Buscar: número (H430, G26) o palabra (amor)": "Buscar: número (H430, G26) ou palavra (amor)", "Hebreo / Arameo": "Hebraico / Aramaico", "Griego": "Grego", "Copiar": "Copiar", "Compartir": "Compartilhar", "📝 Mis notas": "📝 Minhas notas", "📖 Diccionario Strong": "📖 Dicionário Strong", "ℹ️ Información": "ℹ️ Informação", "Letra más pequeña": "Letra menor", "Letra más grande": "Letra maior", "Cap ": "Cap ", "v. ": "v. ", "ocultar": "ocultar", "original": "original", "Título del salmo (original)": "Título do salmo (original)", "Haz clic en el número para ver el original": "Clique no número para ver o original", "Haz clic en los versículos que quieras compartir": "Clique nos versículos que quiser compartilhar", "Haz clic en los versículos": "Clique nos versículos", "versículo": "versículo", "versículos": "versículos", "Primero haz clic en un versículo": "Primeiro clique em um versículo", "Copiado": "Copiado", "Texto copiado": "Texto copiado", "En este capítulo se habló de: ": "Neste capítulo se falou de: ", "ninguna esfera marcada": "nenhuma esfera marcada", "Escribe lo que Dios te muestra…": "Escreva o que Deus lhe mostra…", "Mi estudio / devocional:": "Meu estudo / devocional:", "No se encontró nada.": "Nada encontrado.", "Ver más (": "Ver mais (", " restantes)": " restantes)", "hebreo": "hebraico", "arameo": "aramaico", "griego": "grego", "se pronuncia: ": "pronuncia-se: ", "Significado breve": "Significado breve", "Definición completa (Strong en español)": "Definição completa (Strong em espanhol)", "Origen de la palabra": "Origem da palavra", "Sin entrada en el diccionario.": "Sem entrada no dicionário.", "Traducciones en la Biblia King James": "Traduções na Bíblia King James", " textos desde Génesis hasta Apocalipsis.": " textos de Gênesis a Apocalipse.", "Método inductivo: primero ": "Método indutivo: primeiro ", "OBSERVAR": "OBSERVAR", " (qué dice), luego ": " (o que diz), depois ", "INTERPRETAR": "INTERPRETAR", " (qué significa) y al final ": " (o que significa) e por fim ", "APLICAR": "APLICAR", " (qué haré). Lee cada texto con estas preguntas:": " (o que farei). Leia cada texto com estas perguntas:", "Observar:": "Observar:", "Interpretar:": "Interpretar:", "Aplicar:": "Aplicar:", "Mi resumen de esta esfera:": "Meu resumo desta esfera:", "Escribe lo que Dios te muestra en esta esfera…": "Escreva o que Deus lhe mostra nesta esfera…", "Haz clic en un libro para ver sus textos. Haz clic en un texto para leerlo en su capítulo.": "Clique em um livro para ver seus textos. Clique em um texto para lê-lo em seu capítulo.", "Mis notas": "Minhas notas", "＋ Añadir nota": "＋ Adicionar nota", "✎ Editar": "✎ Editar", "Aún no tienes notas. Haz clic en “Añadir nota” o un texto de color en la lectura.": "Você ainda não tem notas. Clique em “Adicionar nota” ou em um texto colorido na leitura.", "Editar nota": "Editar nota", "Nueva nota": "Nova nota", "Escribe tu nota o devocional…": "Escreva sua nota ou devocional…", "Guardar": "Salvar", "Borrar": "Apagar", "Cancelar": "Cancelar", "Nota borrada": "Nota apagada", "Escribe algo primero": "Escreva algo primeiro", "Nota guardada": "Nota salva", "Información": "Informação", "Biblia de las esferas de influencia": "Bíblia das esferas de influência", "Proyecto DESPERTAR · Reina Valera 1960": "Projeto DESPERTAR · Almeida Recebida", "Haz clic en un color para mostrarlo u ocultarlo en el texto.": "Clique em uma cor para mostrá-la ou ocultá-la no texto.", "Misioneros a tiempo integral sirviendo en Bolivia y las naciones.": "Missionários em tempo integral servindo na Bolívia e nas nações.", "Las siete esferas": "As sete esferas", "(RVR1960)": "(Almeida Recebida)", "🌐 Idioma: Español": "🌐 Idioma: Português", "Compartir versículos": "Compartilhar versículos"};
+const ESN_PT=[null,'Família (Lar)','Igreja (Religião)','Educação','Mídia (Comunicação)','Governo (Política)','Artes e esportes','Negócios e ciência'];
+const GUIA_PT={1:['Quem forma a família ou o lar neste texto e o que fazem?','O que Deus ensina sobre o casamento, os filhos ou a herança?','Que mudança concreta farei hoje no meu lar?'],
+2:['O que faz o povo de Deus, seu sacerdócio ou seu culto neste texto?','O que diz sobre a adoração, a oração, o ensino ou o serviço?','Como devo servir à Igreja a partir disto?'],
+3:['Quem ensina e quem aprende? O que se ensina?','Que princípio de sabedoria ou formação revela?','O que devo aprender ou ensinar a outros esta semana?'],
+4:['Que palavra, mensagem ou notícia é comunicada e a quem?','Que verdade é anunciada ou que mentira é denunciada?','O que vou comunicar com a minha voz e as minhas redes?'],
+5:['Que autoridade governa aqui: rei, juiz, lei ou nação?','O que Deus ensina sobre a justiça e a liderança?','Como posso orar e agir pela minha cidade e pela minha nação?'],
+6:['Que arte, música, festa ou competição aparece?','O que revela sobre a criatividade e a alegria que Deus dá?','Que dom criativo vou usar para a sua glória?'],
+7:['Que trabalho, riqueza, negócio, ciência ou criação é mencionado?','Que princípio Deus ensina sobre o trabalho e os bens?','Como administrarei melhor o que Deus me confiou?']};
+const PRE_PT={b:'em',c:'e',d:'o/a',k:'como',l:'a',m:'de',S:'que'};
+const SOON={en:SOON_EN,pt:'Os destaques das esferas e as notas de estudo em português estão sendo adicionados livro por livro. O texto Almeida Recebida, o interlinear e o dicionário estão completos.'};
+const LNAME={es:'Español',en:'English',pt:'Português'};
+
+
+try{notes=JSON.parse(localStorage.getItem('b7n')||'{}');fs=+localStorage.getItem('b7f')||19;off=new Set(JSON.parse(localStorage.getItem('b7o')||'[]'))}catch(e){}
+function save(){try{localStorage.setItem('b7n',JSON.stringify(notes));localStorage.setItem('b7f',fs);localStorage.setItem('b7o',JSON.stringify([...off]))}catch(e){}}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function legend(){
+  $('leg').innerHTML=ESF.slice(1).map((e,i)=>`<span class="chip ${off.has(i+1)?'off':''}" data-e="${i+1}" style="background:${e.c}">${i+1}. ${e.n}</span>`).join('');
+}
+const VISTAS={leer:'text',notas:'notes',info:'info',ayuda:'help',estudio:'estudio',diccionario:'sd',contexto:'cx'};
+const ENLACE={leer:'m-leer',notas:'m-notas',info:'m-info',ayuda:'m-help',estudio:'es',diccionario:'m-sd',contexto:'m-ctx'};
+function view(v){
+  document.body.dataset.v=v;
+  for(const k in VISTAS){$(VISTAS[k]).style.display=k===v?'block':'none';const a=$(ENLACE[k]);if(k===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+  $('dp').classList.remove('show');closeSheet();
+  if(v!=='leer'){SELMODE=false;SEL.clear();selUI();document.title=$(ENLACE[v]).textContent+' - '+SITIO;window.scrollTo(0,0)}
+}
+const SITIO='Biblia Esferas de la Sociedad';
+const dir=()=>'#leer/'+(B+1)+'/'+(C+1);
+function route(){
+  if(!D)return;
+  const h=location.hash;
+  if(h==='#notas'){drawNotes();view('notas')}
+  else if(h==='#ayuda'){drawHelp();view('ayuda')}
+  else if(h==='#info'){drawInfo();view('info')}
+  else if(h.startsWith('#estudio')){drawEstudio(+h.split('/')[1]||1);view('estudio')}
+  else if(h==='#diccionario')loadDicts(()=>{view('diccionario');sdRun()});
+  else if(h==='#contexto')cxLoad(j=>{CXJ=j;cxDraw();view('contexto')});
+  else{const m=h.match(/^#leer\/(\d+)\/(\d+)(?:\/(\d+))?$/);
+    if(m&&D[m[1]-1]&&D[m[1]-1][1][m[2]-1]){B=m[1]-1;C=m[2]-1;if(m[3])PV=+m[3];fill()}
+    view('leer');render()}
+}
+window.addEventListener('hashchange',route);
+function ilFile(b){return (b>=0&&b<66)?String(b+1).padStart(2,'0'):null}
+const PRE={b:'en',c:'y',d:'el/la',k:'como',l:'a',m:'de',S:'que'};
+let DH=null,DG=null,DES=null,DDF=null;
+function jget(u){return fetch(u).then(r=>r.json())}
+function loadDicts(cb){if(DH&&DG&&(LANG==='en'?DEN:(DES&&DDF&&DES.__ok===LANG)))return cb();const L=LANG;Promise.all([LANG==='en'?Promise.resolve({}):jget('dict/'+LANG+'.json'),jget('dict/h.json'),jget('dict/g.json'),LANG==='en'?Promise.resolve({}):jget(LANG==='pd'?'dict/pd_def.json':'dict/es_def.json'),LANG==='en'?jget('dict/en.json'):Promise.resolve(null)]).then(a=>{if(L!==LANG)return loadDicts(cb);if(LANG==='en'){DEN=a[4]}else{DES=a[0];DDF=a[3];DES.__ok=LANG}DH=a[1];DG=a[2];if(LANG==='en'){DES=DES||{};DDF=DDF||{}}cb()}).catch(()=>{DES=DES||{};DH=DH||{};DG=DG||{};DDF=DDF||{};DEN=DEN||{};cb()})}
+const VM={"0":[[31,55,55,32,1],[32,1,32,32,2]],"1":[[8,1,4,7,26],[8,5,32,8,1],[22,1,1,21,37],[22,2,31,22,1]],"2":[[6,1,7,5,20],[6,8,30,6,1]],"3":[[16,36,50,17,1],[17,1,13,17,16],[26,1,1,25,19,["26:1"]],[30,1,16,30,2],[29,40,40,30,1]],"4":[[12,32,32,13,1],[13,1,18,13,2],[22,30,30,23,1],[23,1,25,23,2],[29,1,1,28,69],[29,2,29,29,1]],"8":[[20,42,42,20,42,["21:1"]],[21,1,15,21,2],[23,29,29,24,1],[24,1,22,24,2]],"9":[[18,33,33,19,1],[19,1,43,19,2]],"10":[[4,21,34,5,1],[5,1,18,5,15],[22,43,43,22,43,["22:44"]],[22,44,53,22,45]],"11":[[11,21,21,12,1],[12,1,21,12,2]],"12":[[6,1,15,5,27],[6,16,81,6,1],[12,3,3,12,3,["12:4"]],[12,4,40,12,5]],"13":[[2,1,1,1,18],[2,2,18,2,1],[13,23,23,14,1],[14,1,1,13,23],[14,2,15,14,1]],"15":[[4,1,6,3,33],[4,7,23,4,1],[7,69,73,7,68],[9,38,38,10,1],[10,1,39,10,2],[7,68,68,0,0]],"17":[[41,1,8,40,25],[41,9,34,41,1]],"20":[[5,1,1,4,17],[5,2,20,5,1]],"21":[[6,13,13,7,1],[7,1,13,7,2]],"22":[[9,1,1,8,23],[9,2,21,9,1],[64,1,1,63,19],[64,2,12,64,1]],"23":[[9,1,1,8,23],[9,2,26,9,1]],"25":[[20,45,49,21,1],[21,1,32,21,6]],"26":[[4,1,3,3,31],[4,4,37,4,1],[5,31,31,6,1],[6,1,28,6,2]],"27":[[1,10,11,2,1],[2,1,23,2,3],[11,12,12,12,1],[12,1,14,12,2],[13,16,16,14,1],[14,1,9,14,2]],"28":[[2,28,32,3,1],[3,1,21,4,1]],"31":[[1,17,17,2,1],[2,1,10,2,2]],"32":[[5,1,1,4,14],[5,2,15,5,1]],"33":[[1,15,15,2,1],[2,1,13,2,2]],"37":[[1,18,21,2,1],[2,1,13,2,5]],"38":[[4,1,6,3,19]],"63":[[1,14,14,1,14,["1:15"]]],"46":[[13,12,12,13,12],[13,13,13,13,12],[13,14,14,13,13]],"65":[[13,1,1,12,18,["13:1"]]]};
+function ilWords(f,b,c,v){const I=IL[f];if(!I)return null;if(LANG==='pd')return I[c+':'+v]||null;let ks=[c+':'+v];const L=VM[b];
+  if(L)for(const r of L){if(r[0]===c&&v>=r[1]&&v<=r[2]){ks=r[3]?[r[3]+':'+(r[4]+v-r[1])].concat(r[5]||[]):[];break}}
+  const o=ks.map(k=>I[k]).filter(Boolean);return o.length?o.join('\t'):null}
+function loadIL(cb){const f=ilFile(B);if(!f)return cb();loadDicts(()=>{if(IL[f])return cb();const L=LANG;jget((L==='pd'?'inter_pd/':'inter/')+f+'.json').then(j=>{if(L!==LANG)return loadIL(cb);IL[f]=j;cb()}).catch(()=>cb())})}
+function entry(id){if(!id)return null;const d=id[0]==='H'?DH:DG;return d&&d[id.slice(1)]||null}
+function shortEn(e){if(!e)return '';let t=(e[4]||e[5]||'').replace(/\s+/g,' ').trim().replace(/^[,;:\s]+/,'');t=t.split(/[;,(]/)[0].trim();return t.length>26?t.slice(0,25)+'…':t}
+function enGloss(id){const c=DEN&&DEN[id];if(!c||!c.length)return '—';
+  if(c.length>1&&CTX){for(const w of c){const f=w.toLowerCase().split(' ')[0];if(f.length<3)continue;const st=f.length>4?f.slice(0,f.length-1):f;if(new RegExp('\\b'+st.replace(/[^a-z]/g,'')).test(CTX))return w}}
+  return c[0]}
+function wordHTML(p){if(LANG==='pd'){const q=p.split('|');return `<div class="w" data-id="${q[1]}" data-ar="${q[3]==='A'?1:0}" data-pre=""><div class="he">${esc(q[0])}</div><div class="tl">${esc(q[4]||'')}</div><div class="gl">${esc(q[2]||'–')}</div><div class="st">${q[1]}</div></div>`}
+  const f=p.split('|'),t=f[0].replace(/[\u2E00-\u2E7F\u27E6\u27E7]/g,''),id=f[1]||'',pre=f[2]||'',ar=f[3]==='A';
+  const e=entry(id);let gl='',en=false;
+  if(LANG==='en'){gl=id?enGloss(id):'';en=false}
+  else if(id){const g=DES&&DES[id];if(g)gl=g;else{const x=DDF&&DDF[id];gl=x?x[0].split(/[;:,(]/)[0].trim().slice(0,28):'—';if(!x)en=true}}
+  const pg=pre.split('').map(c=>(LANG==='en'?PRE_EN:LANG==='pt'?PRE_PT:PRE)[c]).filter(Boolean).join(' ');
+  const xl=e&&e[1]?e[1]:'';
+  return `<div class="w" data-id="${id}" data-ar="${ar?1:0}" data-pre="${esc(pg)}"><div class="he">${esc(t)}</div><div class="tl">${esc(xl)}</div><div class="gl${en?' en':''}">${esc((pg?pg+' ':'')+gl)}</div><div class="st">${id}</div></div>`}
+function litLine(ws){const o=[];if(LANG==='pd'){const r=ws.split('\t').map(p=>(p.split('|')[2]||'').replace(/\(–\)/g,'').trim()).filter(Boolean).join(' ');return r.charAt(0).toUpperCase()+r.slice(1)+'.'}ws.split('\t').forEach(p=>{const f=p.split('|'),id=f[1]||'',pre=f[2]||'';
+  let g='';if(LANG==='en')g=id?enGloss(id):'';else if(id){const x=DES&&DES[id];if(x)g=x;else{const d=DDF&&DDF[id];g=d?d[0].split(/[;:,(]/)[0].trim().slice(0,28):''}}
+  g=g.replace(/\([^)]*\)/g,'').split(',')[0].trim();
+  const pg=pre.split('').map(c=>(LANG==='en'?PRE_EN:LANG==='pt'?PRE_PT:PRE)[c]).filter(Boolean).join(' ');
+  const t=((pg?pg+' ':'')+g).trim();if(t&&t!=='—')o.push(t)});
+  const r=o.join(' ');return r.charAt(0).toUpperCase()+r.slice(1)+'.'}
+function showDef(id,ar,pre){if(!id)return;const e=entry(id);const g=id[0]==='G';
+  if(LANG==='en'){const lg=g?'Greek':(ar?'Aramaic':'Hebrew');
+    let h=`<span class="lg">${lg}</span><span class="lg">Strong ${id}</span>`;
+    if(e)h+=`<h2 ${g?'style="font-family:inherit"':''}>${esc(e[0])}</h2><p><i>${esc(e[1]||'')}</i>${e[2]?' · pronounced: '+esc(e[2]):''}</p>`;
+    const c=DEN&&DEN[id];if(c&&c.length)h+=`<div class="k">Short meaning</div><p>${esc(c.slice(0,4).join(', '))}</p>`;
+    if(e&&e[4])h+=`<div class="k">Strong's definition</div><p>${esc(e[4].trim())}</p>`;
+    if(e&&e[5])h+=`<div class="k">Renderings in the King James Bible</div><p>${esc(e[5].trim())}</p>`;
+    if(e&&e[3])h+=`<div class="k">Word origin</div><p>${esc(e[3].trim())}</p>`;
+    if(!e)h+='<p>No dictionary entry.</p>';
+    $('dpb').innerHTML=h;$('dp').classList.add('show');$('dp').scrollTop=0;return}
+  const lang=T(g?'griego':(ar?'arameo':'hebreo'));
+  const es=DES&&DES[id],df=DDF&&DDF[id];
+  let h=`<span class="lg">${lang}</span><span class="lg">Strong ${id}</span>`;
+  if(e)h+=`<h2 ${g?'style="font-family:inherit"':''}>${esc(e[0])}</h2><p><i>${esc(e[1])}</i>${e[2]?' · '+T('se pronuncia: ')+esc(e[2]):''}</p>`;
+  if(es)h+=`<div class="k">${T('Significado breve')}</div><p>${esc(es)}</p>`;
+  if(df){if(df[0])h+=`<div class="k">${T('Definición completa (Strong en español)')}</div><p>${esc(df[0])}</p>`;
+    if(df[1])h+=`<div class="k">${T('Origen de la palabra')}</div><p>${esc(df[1])}</p>`}
+  if(!es&&!df)h+='<p>'+T('Sin entrada en el diccionario.')+'</p>';
+  $('dpb').innerHTML=h;$('dp').classList.add('show');$('dp').scrollTop=0}
+function render(){const n=dir();if(location.hash!==n)history[/^#leer\/\d/.test(location.hash)?'pushState':'replaceState'](null,'',n);loadIL(()=>{render2();pintaWeb()})}
+function render2(){
+  const [name,chs]=D[B],vs=chs[C];
+  let h=`<div class="trow"><h1>${name} ${C+1}</h1><span class="cb"><button id="cxc" aria-label="${T('Contexto Histórico')}">${T('Contexto')}</button></span></div><div id="gut"></div>`;
+  if(D[B][2]&&D[B][2][C+1])h+=`<p class="small" style="font-style:italic">${esc(D[B][2][C+1])}</p>`;
+  const used=new Set();let ILN=false;
+  CTX='';{const f0=ilFile(B),t0=f0&&IL[f0]&&IL[f0][(C+1)+':0'];if(t0)h+='<div class="ilw'+(INT?' open':'')+'" data-iv="0"><div class="in"><div class="ilmsg"><b>'+T('Título del salmo (original)')+'</b></div><div class="il">'+t0.split('\t').map(wordHTML).join('')+'</div></div></div>'}
+  vs.forEach(([vn,segs],vi)=>{
+    h+=`<p class="v" data-vn="${vn}" style="font-size:${fs}px"><sup data-iv="${vn}" title="${T('Haz clic en el número para ver el original')}">${vn}</sup>`;
+    segs.forEach((s,si)=>{
+      if(typeof s==='string')h+=esc(s);
+      else{used.add(s[0]);h+=`<mark data-v="${vi}" data-s="${si}" data-k="${s[0]}" class="${off.has(s[0])?'off':''}" style="background:${ESF[s[0]].c}">${esc(s[1])}</mark>`}
+    });
+    if(notes[key(vn)])h+=`<span class="hasnote" data-nv="${vi}"></span>`;
+    h+='</p>';
+    {const f=ilFile(B),ws=f&&ilWords(f,B,C+1,vn);
+      CTX=segs.map(s=>typeof s==='string'?s:s[1]).join('').toLowerCase();
+      if(ws)h+='<div class="ilw'+(INT?' open':'')+'" data-iv="'+vn+'"><div class="in"><div class="lit"><b>'+T('Lectura aproximada palabra por palabra')+':</b> '+esc(litLine(ws))+'</div><div class="il'+(B>=39?' gr':'')+'">'+ws.split('\t').map(wordHTML).join('')+'</div>'+(ILN?'':(ILN=true,'<div class="ilmsg">'+T('Hay palabras del original que el español no traduce (por ejemplo, la marca del complemento directo), y la Reina Valera añade otras para que la frase se entienda.')+'</div>'))+'</div></div>';}
+  });
+  h+=(LANG!=='es'&&HASM<11000?`<p class="small">${[...used].length?'':SOON[LANG]}</p>`:'')+`<p class="small" ${LANG!=='es'&&!used.size?'style="display:none"':''}>${T('En este capítulo se habló de: ')}${[...used].sort().map(n=>ESF[n].n).join(' · ')||T('ninguna esfera marcada')}.</p>`;
+    $('text').innerHTML=h;if(PV){goVerse(PV);PV=0}else window.scrollTo(0,0);SEL.clear();selUI();
+  $('cxc').onclick=()=>cxOpen(2);placeGut();setHH();
+  $('fab2').onclick=()=>{SELMODE=true;selUI();toast(T('Haz clic en los versículos que quieras compartir'))};
+  $('fab').onclick=()=>{INT=!INT;try{localStorage.setItem('b7i',INT?1:0)}catch(e){}document.querySelectorAll('.ilw').forEach((e,i)=>setTimeout(()=>e.classList.toggle('open',INT),Math.min(i*40,600)));barra()};
+  $('pv').onclick=()=>go(-1);$('nx').onclick=()=>go(1);
+}
+function key(vn){return KN[B]+' '+(C+1)+':'+vn}
+function dnote(k){const m=k.match(/^(.*) (\d+:\d+)$/);if(!m)return k;const i=KN.indexOf(m[1]);return (i>=0&&D[i]?D[i][0]:m[1])+' '+m[2]}
+function go(d){
+  C+=d;
+  if(C<0){if(B>0){B--;C=D[B][1].length-1}else C=0}
+  else if(C>=D[B][1].length){if(B<D.length-1){B++;C=0}else C=D[B][1].length-1}
+  fill();render();closeSheet();
+}
+function fill(){$('bk').value=B;$('ch').innerHTML=D[B][1].map((_,i)=>`<option value="${i}">${T('Cap ')}${i+1}</option>`).join('');$('ch').value=C;$('vs').innerHTML=D[B][1][C].map(v=>`<option value="${v[0]}">${T('v. ')}${v[0]}</option>`).join('');try{localStorage.setItem('b7p',B+','+C)}catch(e){}}
+function openSheet(vi,si){
+  const [vn,segs]=D[B][1][C][vi],s=segs[si],e=ESF[s[0]];cur=key(vn);
+  const sh=$('sheet');sh.style.borderTopColor=e.c;
+  sh.innerHTML=`<button class="x" id="cl">✕</button><span class="tag" style="background:${e.c}">${s[0]}. ${e.n}</span>
+   <p class="cita">${D[B][0]} ${C+1}:${vn} — “${esc(s[1])}”</p>
+   <div class="k2">${SPH[LANG].h[0]}</div><p>${esc(s[2]||'')}</p>
+   <div class="k2">${SPH[LANG].h[1]}</div><p class="small">${SPH[LANG].what[s[0]]}</p>
+   <div class="k2">${SPH[LANG].h[2]}</div><p class="ask">${SPH[LANG].ask[s[0]]}</p>
+   <label class="small">${T('Mi estudio / devocional:')}</label>
+   <textarea id="ta" placeholder="${T('Escribe lo que Dios te muestra…')}">${esc(notes[cur]||'')}</textarea>`;
+  sh.classList.add('show');document.body.classList.add('shon');
+  $('cl').onclick=closeSheet;
+  $('ta').oninput=ev=>{const t=ev.target.value.trim();if(t)notes[cur]=ev.target.value;else delete notes[cur];save()};
+}
+function closeSheet(){$('sheet').classList.remove('show');document.body.classList.remove('shon');if(D&&$('text').style.display!=='none'&&$('text').innerHTML)refreshMarks()}
+function refreshMarks(){document.querySelectorAll('.hasnote').forEach(x=>x.remove());const vs=D[B][1][C];document.querySelectorAll('.v').forEach((p,i)=>{if(vs[i]&&notes[key(vs[i][0])]){const s=document.createElement('span');s.className='hasnote';p.appendChild(s)}})}
+$('text').onclick=ev=>{const m=ev.target.closest('mark');if(m&&!m.classList.contains('off'))openSheet(+m.dataset.v,+m.dataset.s);else if(!m)closeSheet()};
+$('bk').onchange=e=>{B=+e.target.value;C=0;PV=0;fill();render();closeSheet()};
+$('ch').onchange=e=>{C=+e.target.value;PV=0;fill();render();closeSheet()};
+function goVerse(vn){const p=document.querySelector('.v[data-vn="'+vn+'"]');if(!p){window.scrollTo(0,0);return}$('vs').value=vn;
+  const y=p.getBoundingClientRect().top+window.scrollY-($('bar').parentElement.offsetHeight+8);window.scrollTo({top:Math.max(0,y),behavior:'auto'});
+  p.classList.remove('flash');void p.offsetWidth;p.classList.add('flash')}
+$('vs').onchange=e=>{closeSheet();goVerse(e.target.value)};
+$('fm').onclick=()=>{fs=Math.max(14,fs-1);save();render()};
+$('fp').onclick=()=>{fs=Math.min(32,fs+1);save();render()};
+document.addEventListener('click',ev=>{const sp=ev.target.closest&&ev.target.closest('.v sup');if(sp){const w=document.querySelector('.ilw[data-iv="'+sp.dataset.iv+'"]');if(w)w.classList.toggle('open');return}const w=ev.target.closest&&ev.target.closest('.il .w');if(w){showDef(w.dataset.id,w.dataset.ar==='1',w.dataset.pre);return}if(ev.target.id==='dpx')$('dp').classList.remove('show')});
+try{INT=localStorage.getItem('b7i')==='1'}catch(e){}
+
+let SDT='H',SDN=60,SDR=[];
+function nrm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function sdRun(){const q=nrm($('sdq').value.trim());const D=SDT==='H'?DH:DG;const keys=Object.keys(D).sort((a,b)=>a-b);let r;
+  if(!q)r=keys;else if(/^[hg]?\d+$/.test(q)){const n=q.replace(/\D/g,'');const t=q[0]==='g'?'G':q[0]==='h'?'H':SDT;if(t!==SDT){SDT=t;$('sdh').classList.toggle('on',t==='H');$('sdg').classList.toggle('on',t==='G');return sdRun()}r=keys.filter(k=>k.startsWith(n))}
+  else r=keys.filter(k=>{const id=SDT+k,e=D[k];if(LANG==='en')return nrm((DEN&&DEN[id]||[]).join(' ')).includes(q)||nrm(e[4]).includes(q)||nrm(e[1]).includes(q)||(e[0]||'').includes(q);const x=DDF&&DDF[id];return nrm(DES&&DES[id]).includes(q)||(x&&nrm(x[0]).includes(q))||nrm(e[1]).includes(q)||(e[0]||'').includes(q)});
+  SDR=r;sdDraw()}
+function sdDraw(){const D=SDT==='H'?DH:DG;let h='';SDR.slice(0,SDN).forEach(k=>{const id=SDT+k,e=D[k],g=LANG==='en'?((DEN&&DEN[id]||[]).slice(0,3).join(', ')):((DES&&DES[id])||(DDF&&DDF[id]&&DDF[id][0].split(/[;:]/)[0])||'');h+=`<div class="r" data-id="${id}"><b>${esc(e[0])}</b> · ${id} · <i>${esc(e[1]||'')}</i><small>${esc(g.slice(0,110))}</small></div>`});
+  if(!SDR.length)h='<p style="padding:14px">'+T('No se encontró nada.')+'</p>';else if(SDR.length>SDN)h+=`<button class="mas" id="sdm">${T('Ver más (')}${SDR.length-SDN}${T(' restantes)')}</button>`;
+  $('sdl').innerHTML=h}
+function sdOpen(){location.hash='diccionario'}
+
+$('sdq').oninput=()=>{SDN=60;sdRun()};
+$('sdh').onclick=()=>{SDT='H';SDN=60;$('sdh').classList.add('on');$('sdg').classList.remove('on');sdRun()};
+$('sdg').onclick=()=>{SDT='G';SDN=60;$('sdg').classList.add('on');$('sdh').classList.remove('on');sdRun()};
+$('sdl').onclick=ev=>{if(ev.target.id==='sdm'){SDN+=100;sdDraw();return}const r=ev.target.closest('.r');if(r)showDef(r.dataset.id,false,'')};
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2200)}
+function selUI(){document.body.classList.toggle('selm',SELMODE);$('sbar').classList.toggle('show',SELMODE);
+  document.querySelectorAll('.v').forEach(p=>p.classList.toggle('sel',SEL.has(p.dataset.vn)));
+  const n=SEL.size;$('scnt').textContent=n?(n+' '+(n===1?T('versículo'):T('versículos'))):T('Haz clic en los versículos');}
+function selToggle(vn){SEL.has(vn)?SEL.delete(vn):SEL.add(vn);selUI()}
+function selText(){const vs=D[B][1][C];const pick=vs.filter(v=>SEL.has(String(v[0])));const nums=pick.map(v=>+v[0]);
+  let ref=[],i=0;while(i<nums.length){let j=i;while(j+1<nums.length&&nums[j+1]===nums[j]+1)j++;ref.push(j>i?nums[i]+'-'+nums[j]:''+nums[i]);i=j+1}
+  const body=pick.map(v=>(pick.length>1?v[0]+' ':'')+v[1].map(s=>typeof s==='string'?s:s[1]).join('').trim()).join('\n');
+  return `“${body}”\n— ${D[B][0]} ${C+1}:${ref.join(',')} ${LANG==='en'?'(KJV)':LANG==='pt'?'(Almeida Recebida)':LANG==='pd'?'(Bible plautdietsch: Modern Traduction)':'(RVR1960)'}\n\n${T('Biblia de las esferas de influencia')}`}
+$('text').addEventListener('click',ev=>{if(!SELMODE)return;const p=ev.target.closest('.v');if(p){ev.stopPropagation();ev.preventDefault();selToggle(p.dataset.vn)}},true);
+$('sx').onclick=()=>{SELMODE=false;SEL.clear();selUI()};
+$('ssh').onclick=()=>{if(!SEL.size){toast(T('Primero haz clic en un versículo'));return}const t=selText();
+  if(navigator.share){navigator.share({text:t}).catch(()=>{})}else{cp(t);toast(T('Texto copiado'))}};
+$('scp').onclick=()=>{if(!SEL.size){toast(T('Primero haz clic en un versículo'));return}cp(selText());toast(T('Copiado'))};
+function cp(t){try{navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}}
+let GUIA_ES=null;let GUIA={
+1:['¿Quiénes forman la familia o el hogar en este texto y qué hacen?','¿Qué enseña Dios sobre el matrimonio, los hijos o la herencia?','¿Qué cambio concreto haré hoy en mi hogar?'],
+2:['¿Qué hace el pueblo de Dios, su sacerdocio o su culto en este texto?','¿Qué dice sobre la adoración, la oración, la enseñanza o el servicio?','¿Cómo debo servir a la Iglesia a partir de esto?'],
+3:['¿Quién enseña y quién aprende? ¿Qué se enseña?','¿Qué principio de sabiduría o formación revela?','¿Qué debo aprender o enseñar a otros esta semana?'],
+4:['¿Qué palabra, mensaje o noticia se comunica y a quién?','¿Qué verdad se anuncia o qué mentira se denuncia?','¿Qué voy a comunicar yo con mi voz y mis redes?'],
+5:['¿Qué autoridad gobierna aquí: rey, juez, ley o nación?','¿Qué enseña Dios sobre la justicia y el liderazgo?','¿Cómo puedo orar y actuar por mi ciudad y mi nación?'],
+6:['¿Qué arte, música, fiesta o competencia aparece?','¿Qué revela sobre la creatividad y el gozo que Dios da?','¿Qué don creativo voy a usar para su gloria?'],
+7:['¿Qué trabajo, riqueza, negocio, ciencia o creación se menciona?','¿Qué principio enseña Dios sobre el trabajo y los bienes?','¿Cómo administraré mejor lo que Dios me confió?']};GUIA_ES=Object.assign({},GUIA);
+function drawEstudio(n){
+  n=Math.min(7,Math.max(1,n));try{localStorage.setItem('b7e',n)}catch(e){}
+  const e=ESF[n];let tot=0;
+  const per=D.map(b=>{const l=[];b[1].forEach((c,ci)=>c.forEach(([vn,segs])=>segs.forEach(g=>{if(typeof g!=='string'&&g[0]===n)l.push([ci+1,vn,g[1],g[2]||''])})));tot+=l.length;return l});
+  let h=(LANG==="en"&&tot<50?`<p class="small">${SOON_EN}</p>`:"")+`<h1 style="margin-top:4px">${T('Estudio por esfera')}</h1><div class="tabs">${ESF.slice(1).map((x,i)=>`<span class="chip ${i+1===n?'act':''}" data-n="${i+1}" style="background:${x.c}">${i+1}. ${x.n}</span>`).join('')}</div>`;
+  h+=`<div class="met" style="border-left:8px solid ${e.c}"><b>${n}. ${e.n}</b> — ${tot}${T(' textos desde Génesis hasta Apocalipsis.')}<br><span class="small">${T('Método inductivo: primero ')}<b>${T('OBSERVAR')}</b>${T(' (qué dice), luego ')}<b>${T('INTERPRETAR')}</b>${T(' (qué significa) y al final ')}<b>${T('APLICAR')}</b>${T(' (qué haré). Lee cada texto con estas preguntas:')}</span><ol style="margin:8px 0 0 18px;padding:0"><li><b>${T('Observar:')}</b> ${GUIA[n][0]}</li><li><b>${T('Interpretar:')}</b> ${GUIA[n][1]}</li><li><b>${T('Aplicar:')}</b> ${GUIA[n][2]}</li></ol></div>`;
+  h+=`<label class="small">${T('Mi resumen de esta esfera:')}</label><textarea id="resu" placeholder="${T('Escribe lo que Dios te muestra en esta esfera…')}">${esc(notes['__esfera'+n]||'')}</textarea><p class="small">${T('Haz clic en un libro para ver sus textos. Haz clic en un texto para leerlo en su capítulo.')}</p>`;
+  per.forEach((l,i)=>{if(l.length)h+=`<details class="bk" data-b="${i}"><summary>${D[i][0]} (${l.length})</summary><div class="cont"></div></details>`});
+  $('estudio').innerHTML=h;
+  $('estudio').querySelector('.tabs').onclick=ev=>{const t=ev.target.closest('.chip');if(t)location.replace('#estudio/'+t.dataset.n)};
+  $('resu').oninput=ev=>{const t=ev.target.value;if(t.trim())notes['__esfera'+n]=t;else delete notes['__esfera'+n];save()};
+  $('estudio').querySelectorAll('details.bk').forEach(d=>d.addEventListener('toggle',()=>{
+    if(!d.open||d.dataset.done)return;d.dataset.done=1;const i=+d.dataset.b;
+    d.querySelector('.cont').innerHTML=per[i].map(([c,v,t,x])=>`<div class="en" data-b="${i}" data-c="${c}" data-v="${v}"><b>${D[i][0]} ${c}:${v}</b>“${esc(t)}”<br><i>${esc(x)}</i></div>`).join('');
+  }));
+  $('estudio').onclick=ev=>{const t=ev.target.closest('.en');if(!t)return;B=+t.dataset.b;C=+t.dataset.c-1;PV=+t.dataset.v||0;fill();location.hash=''};
+}
+function drawNotes(){
+  const k=Object.keys(notes).filter(x=>!x.startsWith('__'));
+  $('notes').innerHTML='<h1>'+T('Mis notas')+'</h1><button class="nbtn" id="nadd">'+T('＋ Añadir nota')+'</button><div id="nform"></div>'+(k.length?k.map(x=>`<div class="nt" data-k="${x}"><button class="ed" data-ed="${x}">${T('✎ Editar')}</button><b>${dnote(x)}</b><br>${esc(notes[x])}</div>`).join(''):'<p>'+T('Aún no tienes notas. Haz clic en “Añadir nota” o un texto de color en la lectura.')+'</p>');
+  $('nadd').onclick=()=>noteForm('');
+  $('notes').onclick=ev=>{const ed=ev.target.closest('.ed');if(ed){noteForm(ed.dataset.ed);return}const n=ev.target.closest('.nt');if(!n)return;const m=n.dataset.k.match(/^(.*) (\d+):(\d+)$/);if(!m)return;const bi=KN.indexOf(m[1]);if(bi<0)return;B=bi;C=+m[2]-1;PV=+m[3];fill();location.hash=dir()+'/'+PV};
+}
+function noteForm(k){
+  const m=k&&k.match(/^(.*) (\d+):(\d+)$/);let b=m?KN.indexOf(m[1]):B,c=m?+m[2]-1:C,v=m?+m[3]:0;if(b<0)b=B;
+  const f=$('nform');
+  f.innerHTML=`<div class="nf"><b>${k?T('Editar nota'):T('Nueva nota')}</b><div class="row" style="margin-top:8px"><select id="nb">${D.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select><select id="nc"></select><select id="nv"></select></div><textarea id="nt" placeholder="${T('Escribe tu nota o devocional…')}"></textarea><div class="row" style="margin-top:8px"><button class="nbtn" id="nsv" style="flex:1">${T('Guardar')}</button>${k?`<button class="nbtn" id="ndel" style="flex:1;border-color:#b33">${T('Borrar')}</button>`:''}<button class="nbtn" id="ncn" style="flex:1">${T('Cancelar')}</button></div></div>`;
+  const fc=()=>{$('nc').innerHTML=D[+$('nb').value][1].map((_,i)=>`<option value="${i}">${T('Cap ')}${i+1}</option>`).join('')};
+  const fv=()=>{$('nv').innerHTML=D[+$('nb').value][1][+$('nc').value].map(x=>`<option value="${x[0]}">${T('v. ')}${x[0]}</option>`).join('')};
+  $('nb').value=b;fc();$('nc').value=c;fv();if(v)$('nv').value=v;
+  $('nb').onchange=()=>{fc();fv()};$('nc').onchange=fv;
+  if(k)$('nt').value=notes[k]||'';
+  $('ncn').onclick=()=>{f.innerHTML=''};
+  if(k)$('ndel').onclick=()=>{delete notes[k];save();drawNotes();toast(T('Nota borrada'))};
+  $('nsv').onclick=()=>{const t=$('nt').value;if(!t.trim()){toast(T('Escribe algo primero'));return}const nk=KN[+$('nb').value]+' '+(+$('nc').value+1)+':'+$('nv').value;if(k&&k!==nk)delete notes[k];notes[nk]=t;save();drawNotes();toast(T('Nota guardada'))};
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+const HELP={"es": ["Cómo usar la app", "Biblia de las esferas de la sociedad · Proyecto DESPERTAR", [["1. Elegir qué leer", "Arriba tienes tres listas: Libro, Capítulo y Versículo. Toca una y elige. También puedes tocar “← Ant.” y “Sig. →” para pasar de capítulo, o deslizar el dedo a la izquierda o a la derecha."], ["2. Cambiar el tamaño de la letra", "Toca A− para hacerla más pequeña y A+ para hacerla más grande."], ["3. Los colores son las 7 esferas", "Cada color es una esfera de la sociedad: 1 Familia, 2 Iglesia, 3 Educación, 4 Medios, 5 Gobierno, 6 Artes y deportes, 7 Comercio y ciencia. En el menú, entra a “Información” y toca un color para mostrarlo u ocultarlo en el texto."], ["4. Entender un texto de color", "Toca cualquier texto de color. Se abre una ventana que explica: por qué ese texto pertenece a esa esfera, qué es esa esfera, y una pregunta para pensar y orar. Para cerrarla, toca fuera de ella."], ["5. Ver el texto original (interlineal)", "Toca el primer botón dorado de abajo a la derecha (dice “original”). Debajo de cada versículo aparece el texto en hebreo o griego, palabra por palabra. Toca una palabra para ver su significado en el Diccionario Strong. Vuelve a tocar el botón para ocultarlo."], ["6. Compartir versículos", "Toca el segundo botón de abajo. Luego toca los versículos que quieras. Abajo aparecen “Copiar” y “Compartir”."], ["7. Cambiar de idioma", "Toca el botón del globo (el tercero). Puedes elegir Español, Inglés, Portugués o Plautdietsch (bajo alemán)."], ["8. Mis notas", "Abre el menú (la casita de arriba a la izquierda) y toca “Mis notas”. Allí escribes lo que Dios te muestra y puedes editarlo o borrarlo. También puedes añadir una nota desde un texto de color."], ["9. Diccionario Strong", "En el menú, toca “Diccionario Strong”. Escribe un número (por ejemplo H430 o G26) o una palabra (por ejemplo amor) para buscarla."], ["10. Contexto Histórico", "En el menú, toca “Contexto Histórico”. Tiene cuatro pestañas: Libro (quién lo escribió y cuándo), Capítulo (resumen), Versículo (las esferas marcadas en ese versículo) y Esferas (el ícono y el significado de cada esfera)."], ["11. Estudio por esfera", "Toca el botón del centro de arriba, “Estudio por esfera”. Verás todos los textos de una esfera, desde Génesis hasta Apocalipsis, con preguntas para observar, interpretar y aplicar."], ["12. Volver", "Para regresar a la lectura desde cualquier pantalla, usa el gesto o botón “atrás” del teléfono."]]], "en": ["How to use the app", "Bible of the Spheres of Society · DESPERTAR Project", [["1. Choose what to read", "At the top there are three lists: Book, Chapter and Verse. Tap one and choose. You can also tap “← Prev.” and “Next →” to change chapter, or swipe left or right."], ["2. Change the letter size", "Tap A− to make the text smaller and A+ to make it bigger."], ["3. The colors are the 7 spheres", "Each color is a sphere of society: 1 Family, 2 Church, 3 Education, 4 Media, 5 Government, 6 Arts and sports, 7 Business and science. In the menu, open “Information” and tap a color to show or hide it in the text."], ["4. Understand a colored text", "Tap any colored text. A window opens that explains why that text belongs to that sphere, what that sphere is, and a question to think about and pray. To close it, tap outside it."], ["5. See the original text (interlinear)", "Tap the first golden button at the bottom right (it says “original”). Under each verse the Hebrew or Greek appears, word by word. Tap a word to see its meaning in the Strong Dictionary. Tap the button again to hide it."], ["6. Share verses", "Tap the second button at the bottom. Then tap the verses you want. “Copy” and “Share” appear at the bottom."], ["7. Change language", "Tap the globe button (the third one). You can choose Spanish, English, Portuguese or Plautdietsch (Low German)."], ["8. My notes", "Open the menu (the little house at the top left) and tap “My notes”. There you write what God shows you, and you can edit or delete it. You can also add a note from a colored text."], ["9. Strong Dictionary", "In the menu, tap “Strong Dictionary”. Type a number (for example H430 or G26) or a word (for example love) to search."], ["10. Historical Context", "In the menu, tap “Historical Context”. It has four tabs: Book (who wrote it and when), Chapter (summary), Verse (the spheres marked in that verse) and Spheres (the icon and meaning of each sphere)."], ["11. Study by sphere", "Tap the button in the top center, “Study by sphere”. You will see all the texts of one sphere, from Genesis to Revelation, with questions to observe, interpret and apply."], ["12. Go back", "To return to reading from any screen, use your phone’s back gesture or button."]]], "pt": ["Como usar o app", "Bíblia das esferas da sociedade · Projeto DESPERTAR", [["1. Escolher o que ler", "No topo há três listas: Livro, Capítulo e Versículo. Clique em uma e escolha. Você também pode tocar em “← Ant.” e “Próx. →” para mudar de capítulo, ou deslizar o dedo para a esquerda ou para a direita."], ["2. Mudar o tamanho da letra", "Clique em A− para diminuir e em A+ para aumentar."], ["3. As cores são as 7 esferas", "Cada cor é uma esfera da sociedade: 1 Família, 2 Igreja, 3 Educação, 4 Mídia, 5 Governo, 6 Artes e esportes, 7 Comércio e ciência. No menu, entre em “Informação” e clique em uma cor para mostrá-la ou escondê-la no texto."], ["4. Entender um texto colorido", "Clique em qualquer texto colorido. Abre-se uma janela que explica por que esse texto pertence a essa esfera, o que é essa esfera e uma pergunta para pensar e orar. Para fechar, clique fora dela."], ["5. Ver o texto original (interlinear)", "Clique no primeiro botão dourado, embaixo à direita (diz “original”). Embaixo de cada versículo aparece o hebraico ou o grego, palavra por palavra. Clique em uma palavra para ver seu significado no Dicionário Strong. Clique de novo no botão para escondê-lo."], ["6. Compartilhar versículos", "Clique no segundo botão de baixo. Depois clique nos versículos que quiser. Embaixo aparecem “Copiar” e “Compartilhar”."], ["7. Mudar de idioma", "Clique no botão do globo (o terceiro). Você pode escolher Espanhol, Inglês, Português ou Plautdietsch (baixo-alemão)."], ["8. Minhas notas", "Abra o menu (a casinha no alto à esquerda) e clique em “Minhas notas”. Ali você escreve o que Deus lhe mostra e pode editar ou apagar. Você também pode adicionar uma nota a partir de um texto colorido."], ["9. Dicionário Strong", "No menu, clique em “Dicionário Strong”. Digite um número (por exemplo H430 ou G26) ou uma palavra (por exemplo amor) para buscar."], ["10. Contexto Histórico", "No menu, clique em “Contexto Histórico”. Tem quatro abas: Livro (quem escreveu e quando), Capítulo (resumo), Versículo (as esferas marcadas nesse versículo) e Esferas (o ícone e o significado de cada esfera)."], ["11. Estudo por esfera", "Clique no botão do centro, no alto, “Estudo por esfera”. Você verá todos os textos de uma esfera, de Gênesis a Apocalipse, com perguntas para observar, interpretar e aplicar."], ["12. Voltar", "Para voltar à leitura de qualquer tela, use o gesto ou botão “voltar” do telefone."]]]};
+function helpSph(){const t={es:n=>'Este color y este ícono son la esfera <b>'+n+'</b>.',en:n=>'This color and this icon are the <b>'+n+'</b> sphere.',pt:n=>'Esta cor e este ícone são a esfera <b>'+n+'</b>.',pd:n=>'Disse Foaw un dit Teeken sent dät Jebiet <b>'+n+'</b>.'}[LANG];
+  return '<div style="margin-top:10px">'+[1,2,3,4,5,6,7].map(k=>`<div style="display:flex;align-items:center;gap:12px;margin:8px 0;padding:8px;border-radius:12px;background:${ESF[k].c}55"><span style="flex:none;width:46px;height:46px;border-radius:50%;background:${ESF[k].c};box-shadow:0 0 0 2px #c9a227;display:flex;align-items:center;justify-content:center"><i style="width:30px;height:30px;background:#111;-webkit-mask:url(ico/${k}.png) center/contain no-repeat;mask:url(ico/${k}.png) center/contain no-repeat"></i></span><span style="font-size:15px">${k}. ${t(ESF[k].n)}</span></div>`).join('')+'</div>'}
+function drawHelp(){const h=HELP[LANG]||HELP.es;$('help').innerHTML=`<h1 style="text-align:center;margin-top:4px">${h[0]}</h1><p class="small" style="text-align:center">${h[1]}</p>`+h[2].map((x,xi)=>`<div style="background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0"><b>${x[0]}</b><p style="margin:6px 0 0">${x[1]}</p>${xi===2?helpSph():''}</div>`).join('')+`<p style="text-align:center;margin-top:16px"><b>Luis &amp; María Amaya</b><br><span class="small">Proyecto DESPERTAR</span></p>`}
+function drawInfo(){
+  $('info').innerHTML=`<h1 style="text-align:center;margin-top:4px">${T('Información')}</h1>
+  <p style="text-align:center"><b>${T('Biblia de las esferas de influencia')}</b></p>
+  <p class="small" style="text-align:center">${T('Proyecto DESPERTAR · Reina Valera 1960')}</p>
+  <p class="small" style="text-align:center;background:rgba(201,162,39,.14);border-radius:10px;padding:8px 10px"><b>Bible plautdietsch: Modern Traduction</b> ${({es:'es parte del Proyecto DESPERTAR.',en:'is part of the DESPERTAR Project.',pt:'faz parte do Projeto DESPERTAR.',pd:'es en Deel von dät Projekt DESPERTAR.'})[LANG]}<br>Luis &amp; María Amaya - Familia en Misión<br>${({es:'© Proyecto DESPERTAR. Todos los derechos reservados.',en:'© DESPERTAR Project. All rights reserved.',pt:'© Projeto DESPERTAR. Todos os direitos reservados.',pd:'© Projekt DESPERTAR. Aule Rechte voboahlen.'})[LANG]}</p>
+  <div id="leg"></div>
+  <p class="small">${T('Haz clic en un color para mostrarlo u ocultarlo en el texto.')}</p>
+  <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+  <p style="text-align:center"><b>Luis &amp; María Amaya</b><br>${T('Misioneros a tiempo integral sirviendo en Bolivia y las naciones.')}</p>
+  <p class="small" style="text-align:center">${LANG==='pd'?'2. Korinta 10:5 · Hebräa 6':'2 Cor 10:5 · Heb 6'}</p>${LANG==='pd'?'<p class="small">'+NT_PD+'</p>':''}
+  <p style="text-align:center"><img src="icono.png" alt="${T('Las siete esferas')}" style="width:100%;max-width:320px;border-radius:12px"></p>`;
+  legend();
+  $('leg').onclick=ev=>{const t=ev.target.closest('.chip');if(!t)return;const n=+t.dataset.e;off.has(n)?off.delete(n):off.add(n);save();legend()};
+}
+/* ===== Plautdietsch (BPMT) ===== */
+SPH.pd={h:['Wuarom jehieet dit to dit Jebiet?','Waut es dit Jebiet?','Toom Nodenkjen un Bäden'],
+what:[null,
+'De Famielje es de easchte Städ, wua Gott de Mensche formt: daut Tus, de Ehe, Elren un Kjinja. Doa lieet eena Leew, Gloowen un waut goot un rajcht es.',
+'De Jemeent es Gott sien Volkj: Gott aunbäden, Jebäd, Gott sien Wuat lieren, Priestasch un Hoads, un aundre deenen.',
+'De Lia es aules, waut ons lieet un ons Hoat un onsen Vestaunt formt: Weisheit, Lieren, Lierasch un de Woarheit von Kjinja to Kjinjakjinja wiedajäwen.',
+'De Norechten sent aules, waut väle Mensche eene Bootschoft brinjt: daut jerädne un jeschräwne Wuat, Boden, Profeeten, Schreftjelieede un Breew.',
+'De Rejierunk es de Macht, dee Ordnunk hoolt: Kjennichs, Rechta, Jesaza, Heeare un Leidasch, un woo Rajcht un Macht jebrukt woaren.',
+'Kunst un Spälen sent Musikj, Sinjen, Daunzen, schmocke Oabeit, Fasten un daut Lief trajchthoolen.',
+'Haundel un Weeten sent Oabeit, Jelt un Goot, Launtoabeit, Doktrie, Buen un Gott siene Schepfunk kjanenlieren.'],
+ask:[null,
+'Woo kaun ekj vondoag Gott en mien Tus ieren met daut, waut ekj jrod jeläst hab?',
+'Waut lieet mie dit, woo ekj Gott toop met sien Volkj aunbäden un deenen saul?',
+'Woone Woarheit saul ekj hia lieren un aundre lieren, toop ieescht bie mie tus?',
+'Waut fa eene Bootschoft droag ekj met miene Wieed un met daut, waut ekj aundre schekj? Wiest dee Gott siene Woarheit?',
+'Woo kaun ekj fa miene Rejierunk bäden un doa, wua ekj sie, een goodet Väabilt von Jerajchtichkjeit sennen?',
+'Woo kaun ekj miene Gowen un miene frieje Tiet jebrucken, om Gott to ieren?',
+'Woo kaun ekj miene Oabeit doonen un met mien Jelt soo omgonen, daut daut Gott ieet?']};
+const WHY_PD=[null,
+'Hia jeit daut om de Famielje: Maun un Fru, Elren un Kjinja, Breeda, Nokomen ooda daut Hus.',
+'Hia jeit daut om Gott un sien Volkj: Gott aunbäden, Jebäd, Gloowen, Opfa ooda Deenst.',
+'Hia jeit daut om Lieren: Weisheit, Jebooten, Vestaunt ooda daut Wiedajäwen von de Woarheit.',
+'Hia jeit daut om eene Bootschoft: een Wuat, waut jesajcht, jeschräwen ooda wiedajejäft woat.',
+'Hia jeit daut om de Rejierunk: Macht, Rajcht, Jesaz, Kjrich ooda een Volkj un siene Leidasch.',
+'Hia jeit daut om Kunst un Freid: Sinjen, Musikj, Fasten, schmocke Oabeit ooda daut Lief.',
+'Hia jeit daut om Oabeit un Goot: Haundel, Launt, Vee, Buen, Jesuntheit ooda Gott siene Schepfunk.'];
+const ESN_PD=[null,'Famielje (Tus)','Jemeent (Gloowen)','Lia (School)','Norechten','Rejierunk','Kunst un Spälen','Haundel un Weeten'];
+const UI_PD={'Cargando la Biblia…':'De Bibel woat jelodt…','Toca para entrar':'Drekj hia, om nenntogonen','Menú':'Menü','Libro':'Buak','Capítulo':'Kapitel','Versículo':'Vers','← Ant.':'← Trigj','Sig. →':'Wieda →','Estudio por esfera':'No Jebiet lieren','Buscar: número (H430, G26) o palabra (amor)':'Sieekj: Numma (H430, G26) ooda Wuat (Leew)','Hebreo / Arameo':'Hebräisch / Aramäisch','Griego':'Griechisch','Copiar':'Aufschriewen','Compartir':'Wiedajäwen','📝 Mis notas':'📝 Miene Notizen','📖 Diccionario Strong':'📖 Strong-Wieedabuak','ℹ️ Información':'ℹ️ Äwa dise Bibel','Letra más pequeña':'Schreft kjlanda','Letra más grande':'Schreft jrata',
+'Cap ':'Kap ','v. ':'V. ','ocultar':'wajch','original':'Uastekjst','Título del salmo (original)':'Psalm sien Titel (Uastekjst)','Haz clic en el número para ver el original':'Drekj opp de Numma, om dän Uastekjst to seenen','Haz clic en los versículos que quieras compartir':'Drekj opp de Versch, dee du wiedajäwen west','Haz clic en los versículos':'Drekj opp de Versch','versículo':'Vers','versículos':'Versch','Primero haz clic en un versículo':'Drekj ieescht opp een Vers','Copiado':'Aufjeschräwen','Texto copiado':'Tekjst aufjeschräwen',
+'En este capítulo se habló de: ':'En dit Kapitel jeit daut om: ','ninguna esfera marcada':'kjeen Jebiet aunjewäsen','Escribe lo que Dios te muestra…':'Schriew, waut Gott die wiest…','Mi estudio / devocional:':'Miene Jedanken:',
+'No se encontró nada.':'Nuscht jefungen.','Ver más (':'Mea seenen (',' restantes)':' äwa)','hebreo':'Hebräisch','arameo':'Aramäisch','griego':'Griechisch','se pronuncia: ':'soo jerät: ','Significado breve':'Waut daut heet','Definición completa (Strong en español)':'Soo steit daut en dise Bibel','Origen de la palabra':'Wua daut steit','Sin entrada en el diccionario.':'Dit Wuat es nich em Wieedabuak.','Traducciones en la Biblia King James':'',
+' textos desde Génesis hasta Apocalipsis.':' Tekjsten von 1. Mose bat Openboarunk.','Método inductivo: primero ':'Soo kaust du lieren: ieescht ','OBSERVAR':'SEENEN',' (qué dice), luego ':' (waut doa steit), dan ','INTERPRETAR':'VESTONEN',' (qué significa) y al final ':' (waut daut heet) un toolatst ','APLICAR':'DOONEN',' (qué haré). Lee cada texto con estas preguntas:':' (waut ekj doonen woa). Läs jieda Tekjst met dise Froagen:','Observar:':'Seenen:','Interpretar:':'Vestonen:','Aplicar:':'Doonen:','Mi resumen de esta esfera:':'Miene Jedanken äwa dit Jebiet:','Escribe lo que Dios te muestra en esta esfera…':'Schriew, waut Gott die äwa dit Jebiet wiest…','Haz clic en un libro para ver sus textos. Haz clic en un texto para leerlo en su capítulo.':'Drekj opp een Buak, om de Tekjsten to seenen. Drekj opp een Tekjst, om am em Kapitel to läsen.',
+'Mis notas':'Miene Notizen','＋ Añadir nota':'＋ Niee Notiz','✎ Editar':'✎ Endren','Aún no tienes notas. Haz clic en “Añadir nota” o un texto de color en la lectura.':'Du hast noch kjeene Notizen. Drekj opp “Niee Notiz” ooda biem Läsen opp eenen foawjen Tekjst.','Editar nota':'Notiz endren','Nueva nota':'Niee Notiz','Escribe tu nota o devocional…':'Schriew diene Notiz ooda diene Jedanken…','Guardar':'Opphäwen','Borrar':'Wajchnämen','Cancelar':'Loten','Nota borrada':'Notiz wajchjenomen','Escribe algo primero':'Schriew ieescht waut','Nota guardada':'Notiz oppjehowen',
+'Información':'Äwa dise Bibel','Biblia de las esferas de influencia':'Bibel met de säwen Jebieta von de Jesalschoft','Proyecto DESPERTAR · Reina Valera 1960':'DESPERTAR · Bible plautdietsch: Modern Traduction','Haz clic en un color para mostrarlo u ocultarlo en el texto.':'Drekj opp eene Foaw, om dee em Tekjst to wiesen ooda wajchtonämen.','Misioneros a tiempo integral sirviendo en Bolivia y las naciones.':'Missjonoaren, dee en Bolivien un mank de Velkja met äare gaunze Tiet deenen.','Las siete esferas':'De säwen Jebieta','(RVR1960)':'(Bible plautdietsch: Modern Traduction)','🌐 Idioma: Español':'🌐 Sproak: Plautdietsch','Compartir versículos':'Versch wiedajäwen',
+'Ant.':'Trigj','Sig.':'Wieda','Contexto':'Jeschicht','Contexto del capítulo':'Kapitel siene Jeschicht','Contexto del versículo':'Vers siene Jeschicht','Cap.':'Kap.','Vers.':'V.','📜 Contexto Histórico':'📜 Jeschicht doahinja','Contexto Histórico':'Jeschicht doahinja','Idioma':'Sproak','Autor':'Wäa daut schreef','Fecha':'Wanea','Escenario':'Waut dan wia','Lugar de escritura':'Wua daut jeschräwen wort','Destinatarios':'Fa wäm','Contexto histórico':'Woo daut dan wia','Propósito':'Wuatoo','Temas':'Wuavon daut haundelt','Personajes':'Mensche','Lugares':'Städen','Secciones del libro':'Däm Buak siene Deel','Resumen del capítulo':'Daut Kapitel kort jesajcht','Sección del libro':'Deel vom Buak','Elige el versículo':'Wäl een Vers','Lectura aproximada palabra por palabra':'Wuat fa Wuat, soo aus em Uastekjst','Hay palabras del original que el español no traduce (por ejemplo, la marca del complemento directo), y la Reina Valera añade otras para que la frase se entienda.':'Em Uastekjst sent Wieed, dee eena opp Plautdietsch nich sajen kaun, un de Bibel sat aundre bie, daut eena daut vesteit.','Esferas marcadas en este versículo':'Jebieta en dit Vers','Sin datos para este capítulo.':'Fa dit Kapitel es hia nuscht.','No se pudo cargar.':'Daut jinkj nich to loden.','Texto del versículo':'Tekjst vom Vers','Cap. anterior':'Kapitel verhäa','Cap. siguiente':'Näakjstet Kapitel','Interlineal':'Wuat fa Wuat'};
+const GUIA_PD={1:['Wäa jehieet en dis Tekjst to de Famielje, un waut doonen see?','Waut lieet Gott äwa Ehe, Kjinja ooda Oawdeel?','Waut woa ekj vondoag bie mie tus endren?'],
+2:['Waut deit Gott sien Volkj hia, siene Priestasch ooda äa Gottesdeenst?','Waut sajcht dis Tekjst äwa Aunbäden, Jebäd, Lieren ooda Deenen?','Woo saul ekj doano en de Jemeent deenen?'],
+3:['Wäa lieet hia un wäa horcht? Waut woat jelieet?','Waut fa Weisheit wiest dis Tekjst?','Waut saul ekj dise Wäakj lieren ooda aundre lieren?'],
+4:['Waut fa een Wuat ooda eene Norecht woat hia jesajcht, un to wäm?','Waut fa eene Woarheit woat jesajcht, ooda woone Läajen woat oppjedakjt?','Waut woa ekj met miene Stemm un met mien Schriewen sajen?'],
+5:['Wäa rejieet hia: Kjennich, Rechta, Jesaz ooda Volkj?','Waut lieet Gott äwa Rajcht un Leiden?','Woo kaun ekj fa miene Staut un mien Launt bäden un waut doonen?'],
+6:['Waut fa Kunst, Musikj, een Fast ooda een Wadrannen es hia?','Waut wiest daut von de Freid un de Gowen, dee Gott jeft?','Woone Gow woa ekj to Gott siene Ea jebrucken?'],
+7:['Waut fa Oabeit, Goot, Haundel ooda Schepfunk woat hia jenant?','Waut lieet Gott äwa Oabeit un Goot?','Woo kaun ekj bäta vewaulten, waut Gott mie jejäft haft?']};
+SOON.pd='';LNAME.pd='Plautdietsch';
+HELP.pd=['Woo eena dise App brukt','Bibel met de säwen Jebieta · DESPERTAR',[
+['1. Wälen, waut du läsen west','Bowen sent dree Liesten: Buak, Kapitel un Vers. Drekj opp eene un wäl. Du kaust uk opp “← Trigj” un “Wieda →” drekjen ooda met däm Finja no links ooda rajchts wieschen.'],
+['2. De Schreft jrata ooda kjlanda moaken','Drekj opp A−, dan woat de Schreft kjlanda, un opp A+, dan woat see jrata.'],
+['3. De Foawen sent de 7 Jebieta','Jieda Foaw es een Jebiet: 1 Famielje, 2 Jemeent, 3 Lia, 4 Norechten, 5 Rejierunk, 6 Kunst un Spälen, 7 Haundel un Weeten. Em Menü unja “Äwa dise Bibel” kaust du opp eene Foaw drekjen, om dee to wiesen ooda wajchtonämen.'],
+['4. Eenen foawjen Tekjst vestonen','Drekj opp irjent eenen foawjen Tekjst. Dan kjemt een Fensta met dree Dinja: wuarom dee to daut Jebiet jehieet, waut daut Jebiet es, un eene Froag toom Nodenkjen un Bäden. Om daut totomoaken, drekj buten doavon.'],
+['5. Dän Uastekjst seenen (Wuat fa Wuat)','Drekj unjen rajchts opp dän easchten goldnen Knoop (doa steit “Uastekjst”). Unja jiedret Vers kjemt dan de Hebräische ooda Griechische Tekjst, Wuat fa Wuat, met Plautdietsch doaunja. Drekj opp een Wuat, om daut em Strong-Wieedabuak to seenen. Drekj wada opp dän Knoop, dan jeit daut wajch.'],
+['6. Versch wiedajäwen','Drekj unjen opp dän tweeden Knoop. Dan drekj opp de Versch, dee du west. Unjen steit dan “Aufschriewen” un “Wiedajäwen”.'],
+['7. Eene aundre Sproak','Drekj opp dän Knoop met de Ieedkugel (de dredda). Du kaust Spoonsch, Enjlisch, Portugiesisch ooda Plautdietsch wälen.'],
+['8. Miene Notizen','Moak daut Menü op (daut kjliene Hus bowen links) un drekj opp “Miene Notizen”. Doa schrifst du, waut Gott die wiest, un du kaust daut endren ooda wajchnämen. Du kaust uk von eenem foawjen Tekjst eene Notiz moaken.'],
+['9. Strong-Wieedabuak','Em Menü drekj opp “Strong-Wieedabuak”. Schriew eene Numma (soo aus H430 ooda G26) ooda een Wuat (soo aus Leew), om daut to sieekjen.'],
+['10. Jeschicht doahinja','Em Menü drekj opp “Jeschicht doahinja”. Doa sent vea Deel: Buak (wäa daut schreef un wanea), Kapitel (kort jesajcht), Vers (de Jebieta en daut Vers) un Jebieta (jieda Jebiet sien Bilt un waut daut heet).'],
+['11. No Jebiet lieren','Drekj bowen en de Med opp “No Jebiet lieren”. Doa sent aule Tekjsten von een Jebiet, von 1. Mose bat Openboarunk, met Froagen toom Seenen, Vestonen un Doonen.'],
+['12. Trigj','Om von irjentwua wada no däm Läsen to komen, bruck däm Telefon sien “Trigj”.'],
+['13. Dise Bibel es noch een Proow','De plautdietsche Tekjst es met däm Komputa jeschräwen worden un mott noch von Mensche, dee goot Plautdietsch räden, jeläst un trajchtjemoakt woaren. Wan du eenen Fäla finjst, schriew die daut opp.']]];
+const NT_PD='De Uastekjst un de Strong-Nummasch sent von STEP Bible (Tyndale House, Cambridge), www.STEPBible.org, CC BY 4.0. Dise Bibel es de easchte Proow un mott noch von Plautdietsche jeprooft woaren.';
+function pdWhy(j,x){for(let b=0;b<j.length;b++)j[b][1].forEach((c,ci)=>{const s=x&&x.C[b]&&x.C[b][ci];const w=WHY_PD.map(y=>y&&(s?y+' En dit Kapitel: '+s:y));for(const v of c)for(const g of v[1])if(typeof g!=='string')g[2]=w[g[0]]})}
+/* ===== fin Plautdietsch ===== */
+function applyLang(){
+  document.documentElement.lang=LANG==='pt'?'pt-BR':LANG==='pd'?'pdt':LANG;
+  ESF.forEach((e,i)=>{if(e)e.n=(LANG==='en'?ESN_EN:LANG==='pt'?ESN_PT:LANG==='pd'?ESN_PD:ESN_ES)[i]});
+  GUIA=LANG==='en'?GUIA_EN:LANG==='pt'?GUIA_PT:LANG==='pd'?GUIA_PD:GUIA_ES;
+  const set=(id,t,a)=>{const e=$(id);if(!e)return;if(a)e.setAttribute(a,T(t));else e.textContent=T(t)};
+  set('mn','Menú','aria-label');set('bk','Libro','aria-label');set('ch','Capítulo','aria-label');set('vs','Versículo','aria-label');
+  set('fm','Letra más pequeña','aria-label');set('fp','Letra más grande','aria-label');
+  set('pv','← Ant.');set('es','Estudio por esfera');set('nx','Sig. →');
+  set('sdq','Buscar: número (H430, G26) o palabra (amor)','placeholder');set('sdh','Hebreo / Arameo');set('sdg','Griego');
+  set('scp','Copiar');set('ssh','Compartir');
+  set('m-notas','📝 Mis notas');set('m-sd','📖 Diccionario Strong');set('m-ctx','📜 Contexto Histórico');set('m-info','ℹ️ Información');
+  barra();
+}
+function loadBible(cb){
+  const L0=LANG;Promise.all([jget(LANG==='es'?'biblia.json':'biblia_'+LANG+'.json'),LANG==='pd'?jget('ctx_pd.json').catch(()=>null):null]).then(([j,x])=>{
+    if(L0!==LANG)return;if(LANG==='pd')pdWhy(j,x);
+    D=j;HASM=0;for(const b of D){for(const c of b[1]){for(const v of c){for(const s of v[1])if(typeof s!=='string')HASM++}}}$('bk').innerHTML=D.map((b,i)=>`<option value="${i}">${b[0]}</option>`).join('');
+    if(LANG==='en'&&!DEN)return jget('dict/en.json').then(x=>{DEN=x;cb()}).catch(()=>{DEN={};cb()});
+    cb();
+  }).catch(()=>{$('text').textContent='No se pudo cargar la Biblia. / Could not load the Bible.'});
+}
+
+const UXT={en:{'Ant.':'Prev.','Sig.':'Next','Contexto':'Context','Contexto del capítulo':'Chapter context','Contexto del versículo':'Verse context','Cap.':'Ch.','Vers.':'Vs.','📜 Contexto Histórico':'📜 Historical Context','Contexto Histórico':'Historical Context','Idioma':'Language','Autor':'Author','Fecha':'Date','Escenario':'Setting','Lugar de escritura':'Place of writing','Destinatarios':'Recipients','Contexto histórico':'Historical background','Propósito':'Purpose','Temas':'Themes','Personajes':'Main characters','Lugares':'Places','Secciones del libro':'Sections of the book','Resumen del capítulo':'Chapter summary','Sección del libro':'Section of the book','Elige el versículo':'Choose the verse','Lectura aproximada palabra por palabra':'Approximate word-by-word reading','Hay palabras del original que el español no traduce (por ejemplo, la marca del complemento directo), y la Reina Valera añade otras para que la frase se entienda.':'The original has words that are not translated (for example, the direct-object marker), and the translation adds others so the sentence reads well.','Esferas marcadas en este versículo':'Spheres marked in this verse','Sin datos para este capítulo.':'No data for this chapter.','No se pudo cargar.':'Could not load.','Texto del versículo':'Verse text','Cap. anterior':'Prev. chapter','Cap. siguiente':'Next chapter'},
+ pt:{'Ant.':'Ant.','Sig.':'Próx.','Contexto':'Contexto','Contexto del capítulo':'Contexto do capítulo','Contexto del versículo':'Contexto do versículo','Cap.':'Cap.','Vers.':'Vers.','📜 Contexto Histórico':'📜 Contexto Histórico','Contexto Histórico':'Contexto Histórico','Idioma':'Idioma','Autor':'Autor','Fecha':'Data','Escenario':'Cenário','Lugar de escritura':'Local de escrita','Destinatarios':'Destinatários','Contexto histórico':'Contexto histórico','Propósito':'Propósito','Temas':'Temas','Personajes':'Personagens','Lugares':'Lugares','Secciones del libro':'Seções do livro','Resumen del capítulo':'Resumo do capítulo','Sección del libro':'Seção do livro','Elige el versículo':'Escolha o versículo','Lectura aproximada palabra por palabra':'Leitura aproximada palavra por palavra','Hay palabras del original que el español no traduce (por ejemplo, la marca del complemento directo), y la Reina Valera añade otras para que la frase se entienda.':'O original tem palavras que o português não traduz (por exemplo, a marca do objeto direto), e a tradução acrescenta outras para que a frase se entenda.','Esferas marcadas en este versículo':'Esferas marcadas neste versículo','Sin datos para este capítulo.':'Sem dados para este capítulo.','No se pudo cargar.':'Não foi possível carregar.','Texto del versículo':'Texto do versículo','Cap. anterior':'Cap. anterior','Cap. siguiente':'Próximo cap.'}};
+Object.assign(UI_EN,UXT.en);Object.assign(UI_PT,UXT.pt);
+const LDARK=[null,'#B0405F','#6A4FB5','#A08400','#238A9A','#B8641A','#3C8F2E','#2F62B0'];
+/* idioma */
+const LNAT={es:'Español',en:'English',pt:'Português',pd:'Plautdietsch'},LES={es:'Español',en:'Inglés',pt:'Portugués'},LEN={es:'Spanish',en:'English',pt:'Portuguese'},LPT={es:'Espanhol',en:'Inglês',pt:'Português'};
+function lmClose(){}
+function setHH(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',(h.offsetHeight-1)+'px')}
+window.addEventListener('resize',setHH);
+/* iconos de esferas en el margen izquierdo */
+function placeGut(){const g=$('gut');if(!g||!D||$('text').style.display==='none')return;g.innerHTML='';
+  const ps=[...document.querySelectorAll('#text .v')];if(!ps.length)return;
+  const cel=innerWidth<641,ICO=cel?20:24,PASO=cel?29:36,ALTO=ICO+9,y0=g.getBoundingClientRect().top;
+  const pon=(k,x,y)=>{const d=document.createElement('div');d.className='gi';d.dataset.k=k;d.title=ESF[k].n;d.style.cssText='width:'+ICO+'px;height:'+ICO+'px;top:'+y+'px;left:'+x+'px;background:'+ESF[k].c;d.innerHTML='<i style="background:#111;-webkit-mask-image:url(ico/'+k+'.png);mask-image:url(ico/'+k+'.png)"></i>';g.appendChild(d)};
+  ps.forEach(p=>p.style.minHeight='');
+  // esferas de cada versículo, con el texto donde empieza cada una
+  const sp=ps.map(p=>{const m=new Map();p.querySelectorAll('mark:not(.off)').forEach(e=>{const k=+e.dataset.k;if(!m.has(k))m.set(k,e)});return m});
+  let fin=-99;
+  for(let i=0;i<ps.length;i++){const m=sp[i];if(!m.size)continue;
+    const filas=[];m.forEach((e,k)=>{const r=document.createRange();r.setStart(e.firstChild,0);r.setEnd(e.firstChild,1);const q=r.getBoundingClientRect(),y=q.top-y0+q.height/2-ICO/2,f=filas[filas.length-1];if(f&&Math.abs(f.y-y)<8&&f.k.length<2)f.k.push(k);else filas.push({y,k:[k]})});
+    filas.forEach(f=>{const y=Math.max(f.y,fin+ALTO);f.k.forEach((k,n)=>pon(k,f.k.length===2&&n===0?0:PASO,y));fin=y});
+    const t=ps[i].getBoundingClientRect().top-y0,alto=ps[i].offsetHeight;if(fin+ICO+4>t+alto)ps[i].style.minHeight=(fin+ICO+4-t)+'px';
+    // varios versículos seguidos de una sola esfera: un icono y una línea
+    if(m.size===1){const k=[...m.keys()][0];let j=i;while(j+1<ps.length&&sp[j+1].size===1&&sp[j+1].has(k))j++;
+      if(j>i){const y=fin+ICO+5,b=ps[j].getBoundingClientRect().bottom-y0-4;if(b-y>8){const l=document.createElement('div');l.className='gb';l.style.cssText='top:'+y+'px;height:'+(b-y)+'px;left:'+(PASO+ICO/2-1)+'px;background:#c9a227';g.appendChild(l)}i=j}}}}
+if(window.ResizeObserver){let _t;new ResizeObserver(()=>{clearTimeout(_t);_t=setTimeout(placeGut,60)}).observe($('text'))}
+/* contexto histórico */
+let CXD={},CXT=1;
+function cxLoad(cb){const L=LANG;if(CXD[L])return cb(CXD[L]);fetch('ctx_'+L+'.json').then(r=>r.json()).then(j=>{CXD[L]=j;cb(j)}).catch(()=>{if(L!=='es')fetch('ctx_es.json').then(r=>r.json()).then(j=>{CXD[L]=j;cb(j)}).catch(()=>cb(null));else cb(null)})}
+function cxOpen(t){CXT=t;location.hash='contexto'}
+let CXJ=null,CXV=1;
+function cxField(k,v){return v?`<div class="k">${T(k)}</div><p>${esc(v)}</p>`:''}
+function cxChips(k,a){return a&&a.length?`<div class="k">${T(k)}</div><p>${a.map(x=>'<span class="ch">'+esc(x)+'</span>').join('')}</p>`:''}
+function cxDraw(){
+  $('cxt').textContent=T('Contexto Histórico');$('cxt1').textContent=T('Libro');$('cxt2').textContent=T('Capítulo');$('cxt3').textContent=T('Versículo');$('cxt4').textContent={es:'Esferas',en:'Spheres',pt:'Esferas',pd:'Jebieta'}[LANG];
+  [1,2,3,4].forEach(n=>$('cxt'+n).classList.toggle('on',n===CXT));
+  const b=$('cxb');if(!CXJ){b.innerHTML='<p>'+T('No se pudo cargar.')+'</p>';return}
+  const L=CXJ.L[B]||{},sum=(CXJ.C[B]||[])[C],name=D[B][0],secs=L.secciones||[];
+  const cur=secs.find(s=>C+1>=s[0]&&C+1<=s[1]);
+  const secHtml=cur?`<div class="k">${T('Sección del libro')}</div><div class="sec cur"><b>${esc(cur[2])}</b><br><small>${T('Cap ')}${cur[0]}–${cur[1]} · ${esc(cur[3])}</small></div>`:'';
+  const nav=`<div class="nv"><button id="cxp">← ${T('Ant.')}</button><button id="cxn">${T('Sig.')} →</button></div>`;
+  let h='';
+  if(CXT===1){
+    h=`<h2 style="margin:8px 0 0">${name}</h2>`+cxField('Autor',L.autor)+cxField('Fecha',L.fecha)+cxField('Escenario',L.escenario)+cxField('Lugar de escritura',L.lugar)+cxField('Destinatarios',L.destinatarios)+cxField('Contexto histórico',L.contexto)+cxField('Propósito',L.proposito)+cxChips('Temas',L.temas)+cxChips('Personajes',L.personajes)+cxChips('Lugares',L.lugares)
+     +(secs.length?`<div class="k">${T('Secciones del libro')}</div>`+secs.map(s=>`<div class="sec${cur===s?' cur':''}"><b>${esc(s[2])}</b><br><small>${T('Cap ')}${s[0]}–${s[1]} · ${esc(s[3])}</small></div>`).join(''):'');
+  }else if(CXT===4){
+    const NM={es:['','Familia (Hogar)','Iglesia (Religión)','Educación','Medios de comunicación','Gobierno (Política)','Artes y deportes','Comercio y ciencia'],en:['','Family (Home)','Church (Religion)','Education','Media','Government (Politics)','Arts and sports','Business and science'],pt:['','Família (Lar)','Igreja (Religião)','Educação','Mídia','Governo (Política)','Artes e esportes','Comércio e ciência'],pd:ESN_PD}[LANG];
+    const intro={es:'La Biblia está marcada con 7 esferas de influencia de la sociedad. Cada color e ícono es una esfera:',en:'The Bible is marked with 7 spheres of influence in society. Each color and icon is one sphere:',pt:'A Bíblia está marcada com 7 esferas de influência da sociedade. Cada cor e ícone é uma esfera:',pd:'En dise Bibel sent säwen Jebieta von de Jesalschoft met Foawen aunjewäsen. Jieda Foaw un jiedret Bilt es een Jebiet:'}[LANG];
+    h=`<h2 style="margin:8px 0 0">${{es:'Las 7 esferas de la sociedad',en:'The 7 spheres of society',pt:'As 7 esferas da sociedade',pd:'De 7 Jebieta von de Jesalschoft'}[LANG]}</h2><p>${intro}</p>`+[1,2,3,4,5,6,7].map(k=>`<div class="es" style="background:${ESF[k].c}33"><span class="ei" style="background:${ESF[k].c}"><i style="-webkit-mask-image:url(ico/${k}.png);mask-image:url(ico/${k}.png)"></i></span><div><b>${k}. ${NM[k]}</b><p>${SPH[LANG].what[k]}</p></div></div>`).join('');
+  }else if(CXT===2){
+    h=`<h2 style="margin:8px 0 0">${name} ${C+1}</h2>`+nav+secHtml+(sum?`<div class="k">${T('Resumen del capítulo')}</div><p>${esc(sum)}</p>`:`<p>${T('Sin datos para este capítulo.')}</p>`)+cxField('Escenario',L.escenario)+cxField('Fecha',L.fecha);
+  }else{
+    const vs=D[B][1][C];if(!vs.some(v=>String(v[0])===String(CXV)))CXV=vs[0][0];
+    const vv=vs.find(v=>String(v[0])===String(CXV)),vt=vv?vv[1].map(x=>typeof x==='string'?x:x[1]).join(''):'';
+    h=`<h2 style="margin:8px 0 0">${name} ${C+1}:${CXV}</h2><div class="nv"><select id="cxs" aria-label="${T('Elige el versículo')}">${vs.map(v=>`<option value="${v[0]}"${String(v[0])===String(CXV)?' selected':''}>${T('v. ')}${v[0]}</option>`).join('')}</select></div><div class="vt">“${esc(vt)}”</div>`+((vv&&vv[1].some(x=>typeof x!=='string'))?`<div class="k">${T('Esferas marcadas en este versículo')}</div>`+vv[1].filter(x=>typeof x!=='string').map(x=>`<div class="sec" style="border-left-color:${ESF[x[0]].c}"><b>${esc(ESF[x[0]].n)}</b> · “${esc(x[1])}”${x[2]?`<br><small>${esc(x[2])}</small>`:''}</div>`).join(''):'')+secHtml+(sum?`<div class="k">${T('Resumen del capítulo')}</div><p>${esc(sum)}</p>`:'')+cxField('Escenario',L.escenario)+cxField('Fecha',L.fecha)+cxField('Lugar de escritura',L.lugar)+cxField('Destinatarios',L.destinatarios);
+  }
+  b.innerHTML=h;b.scrollTop=0;
+  const p=$('cxp'),n=$('cxn');const pasa=d=>{C+=d;if(C<0){if(B>0){B--;C=D[B][1].length-1}else C=0}else if(C>=D[B][1].length){if(B<65){B++;C=0}else C--}fill();cxDraw()};if(p)p.onclick=()=>pasa(-1);if(n)n.onclick=()=>pasa(1);
+  const sl=$('cxs');if(sl)sl.onchange=e=>{CXV=e.target.value;cxDraw()};
+}
+$('cxt1').onclick=()=>{CXT=1;cxDraw()};$('cxt2').onclick=()=>{CXT=2;cxDraw()};$('cxt3').onclick=()=>{CXT=3;cxDraw()};$('cxt4').onclick=()=>{CXT=4;cxDraw()};
+
+function setLang(l){lmClose();if(l===LANG)return;LANG=l;try{localStorage.setItem('b7l',LANG)}catch(e){}$('menu').classList.remove('show');
+  IL={};DES=DES;applyLang();SEL.clear();SELMODE=false;PV=0;$('sd').classList.remove('show');$('dp').classList.remove('show');
+  loadBible(()=>{if(!D[B]||!D[B][1][C]){B=0;C=0}fill();pintaLibros();route();});
+  
+  toast(LANG==='en'?'English (King James Version)':LANG==='pt'?'Português (Almeida Recebida)':LANG==='pd'?'Bible plautdietsch: Modern Traduction':'Español (Reina Valera 1960)')}
+
+/* ===== página web ===== */
+const WEB={
+es:{idi:'Cambiar idioma',leer:'Leer',ayuda:'Ayuda',ver:'Hebreo y griego',at:'Antiguo Testamento',nt:'Nuevo Testamento',v1:'Explicación',v2:'Haz clic en un texto de color para saber por qué está en esa esfera.',v3:'Estudiar una esfera'},
+en:{idi:'Change language',leer:'Read',ayuda:'Help',ver:'Hebrew and Greek',at:'Old Testament',nt:'New Testament',v1:'Explanation',v2:'Click a colored text to see why it belongs to that sphere.',v3:'Study one sphere'},
+pt:{idi:'Mudar idioma',leer:'Ler',ayuda:'Ajuda',ver:'Hebraico e grego',at:'Antigo Testamento',nt:'Novo Testamento',v1:'Explicação',v2:'Clique em um texto colorido para ver por que está nessa esfera.',v3:'Estudar uma esfera'},
+pd:{idi:'Sproak endren',leer:'Läsen',ayuda:'Help',ver:'Uastekjst',at:'Oolet Testament',nt:'Niee Testament',v1:'Wuarom?',v2:'Drekj opp eenen foawjen Tekjst, dan steit hia, wuarom dee to daut Jebiet jehieet.',v3:'No Jebiet lieren'}};
+HELP.es=['Cómo usar esta página',HELP.es[1],[
+['1. Elegir qué leer','En computadora, la lista de libros está a la izquierda: haz clic en un libro y luego en el capítulo. También puedes usar las listas de Libro, Capítulo y Versículo, encima del texto.'],
+['2. Cambiar el tamaño de la letra','Usa A− para hacerla más pequeña y A+ para hacerla más grande.'],
+['3. Los colores son las 7 esferas','Cada color es una esfera de la sociedad. En “Información” puedes mostrar u ocultar cada color.'],
+['4. Entender un texto de color','Haz clic en cualquier texto de color. Verás por qué pertenece a esa esfera, qué es esa esfera y una pregunta para pensar y orar.'],
+['5. Ver el texto original','Haz clic en “Hebreo y griego”. Debajo de cada versículo aparece el original, palabra por palabra. Haz clic en una palabra para ver su significado.'],
+['6. Compartir versículos','Haz clic en “Compartir versículos” y elige los que quieras. Abajo aparecen “Copiar” y “Compartir”.'],
+['7. Cambiar de idioma','Usa “Cambiar idioma”, arriba a la derecha.'],
+['8. Mis notas','Escribe lo que Dios te muestra. Las notas se guardan en este navegador y no se envían a nadie.'],
+['9. Diccionario Strong','Escribe un número (por ejemplo H430 o G26) o una palabra (por ejemplo amor) para buscarla.'],
+['10. Contexto Histórico','Tiene cuatro partes: Libro, Capítulo, Versículo y Esferas.'],
+['11. Estudio por esfera','Muestra todos los textos de una esfera, desde Génesis hasta Apocalipsis, con preguntas para observar, interpretar y aplicar.'],
+['12. Enlaces','Cada capítulo tiene su propia dirección. Para volver al anterior, usa el botón “atrás” del navegador.']]];
+HELP.en=['How to use this site',HELP.en[1],[
+['1. Choose what to read','On a computer, the list of books is on the left: click a book and then a chapter. You can also use the Book, Chapter and Verse lists above the text.'],
+['2. Change the text size','Use A− to make it smaller and A+ to make it bigger.'],
+['3. The colors are the 7 spheres','Each color is a sphere of society. In “Information” you can show or hide each color.'],
+['4. Understand a colored text','Click any colored text. You will see why it belongs to that sphere, what that sphere is, and a question to think about and pray.'],
+['5. See the original text','Click “Hebrew and Greek”. The original appears under each verse, word by word. Click a word to see its meaning.'],
+['6. Share verses','Click “Share verses” and choose the ones you want. “Copy” and “Share” appear at the bottom.'],
+['7. Change language','Use “Change language” at the top right.'],
+['8. My notes','Write what God shows you. Notes are saved in this browser and are not sent to anyone.'],
+['9. Strong’s Dictionary','Type a number (for example H430 or G26) or a word (for example love) to search.'],
+['10. Historical Context','It has four parts: Book, Chapter, Verse and Spheres.'],
+['11. Study by sphere','Shows all the texts of one sphere, from Genesis to Revelation, with questions to observe, interpret and apply.'],
+['12. Links','Each chapter has its own address. To return to the previous one, use the browser’s back button.']]];
+HELP.pt=['Como usar esta página',HELP.pt[1],[
+['1. Escolher o que ler','No computador, a lista de livros fica à esquerda: clique em um livro e depois no capítulo. Você também pode usar as listas de Livro, Capítulo e Versículo, acima do texto.'],
+['2. Mudar o tamanho da letra','Use A− para diminuir e A+ para aumentar.'],
+['3. As cores são as 7 esferas','Cada cor é uma esfera da sociedade. Em “Informação” você pode mostrar ou ocultar cada cor.'],
+['4. Entender um texto colorido','Clique em qualquer texto colorido. Você verá por que ele pertence a essa esfera, o que é essa esfera e uma pergunta para pensar e orar.'],
+['5. Ver o texto original','Clique em “Hebraico e grego”. O original aparece embaixo de cada versículo, palavra por palavra. Clique em uma palavra para ver seu significado.'],
+['6. Compartilhar versículos','Clique em “Compartilhar versículos” e escolha os que quiser. Embaixo aparecem “Copiar” e “Compartilhar”.'],
+['7. Mudar de idioma','Use “Mudar idioma”, no alto à direita.'],
+['8. Minhas notas','Escreva o que Deus lhe mostra. As notas ficam salvas neste navegador e não são enviadas a ninguém.'],
+['9. Dicionário Strong','Digite um número (por exemplo H430 ou G26) ou uma palavra (por exemplo amor) para buscar.'],
+['10. Contexto Histórico','Tem quatro partes: Livro, Capítulo, Versículo e Esferas.'],
+['11. Estudo por esfera','Mostra todos os textos de uma esfera, de Gênesis a Apocalipse, com perguntas para observar, interpretar e aplicar.'],
+['12. Links','Cada capítulo tem seu próprio endereço. Para voltar ao anterior, use o botão “voltar” do navegador.']]];
+HELP.pd[0]='Woo eena dise Sied brukt';{const p=HELP.pd[2],c=(i,t)=>{p[i]=[p[i][0],t]};
+c(0,'De Bieekja stonen links: drekj opp een Buak un dan opp daut Kapitel. Du kaust uk de Liesten bowen brucken: Buak, Kapitel un Vers.');
+c(4,'Drekj opp “Uastekjst”. Unja jiedret Vers kjemt dan de Hebräische ooda Griechische Tekjst, Wuat fa Wuat, met Plautdietsch doaunja. Drekj opp een Wuat, om daut em Strong-Wieedabuak to seenen.');
+c(5,'Drekj opp “Versch wiedajäwen”. Dan drekj opp de Versch, dee du west. Unjen steit dan “Aufschriewen” un “Wiedajäwen”.');
+c(6,'Bowen rajchts steit “Sproak endren”. Du kaust Spoonsch, Enjlisch, Portugiesisch ooda Plautdietsch wälen.');
+c(7,'Drekj bowen opp “Miene Notizen”. Doa schrifst du, waut Gott die wiest, un du kaust daut endren ooda wajchnämen. Du kaust uk von eenem foawjen Tekjst eene Notiz moaken.');
+c(8,p[8][1].replace('Em Menü drekj','Drekj bowen'));c(9,p[9][1].replace('Em Menü drekj','Drekj bowen'));c(2,p[2][1].replace('Em Menü unja','Unja'));
+c(10,p[10][1].replace('Drekj bowen en de Med opp','Drekj bowen opp'));c(11,'Om wada no däm Läsen to komen, drekj bowen opp “Läsen”.')}
+function barra(){const w=WEB[LANG];
+  $('m-leer').textContent=w.leer;$('m-help').textContent=w.ayuda;
+  document.querySelectorAll('#menu a').forEach(a=>a.textContent=a.textContent.replace(/^(?:ℹ|[^\p{L}])+/u,''));
+  $('fab').textContent=w.ver;$('fab').setAttribute('aria-pressed',INT);$('fab2').textContent=T('Compartir versículos');
+  $('sdt').textContent=$('m-sd').textContent;
+  $('idioma').innerHTML=Object.entries(LNAT).map(([k,t])=>`<option value="${k}"${k===LANG?' selected':''}>${t}</option>`).join('');$('lidi').textContent=w.idi;
+  $('vacio').innerHTML=`<h2>${w.v1}</h2><p>${w.v2}</p><h3>${w.v3}</h3>`+[1,2,3,4,5,6,7].map(k=>`<a href="#estudio/${k}"><i style="background:${ESF[k].c}"></i>${ESF[k].n}</a>`).join('');
+}
+$('idioma').onchange=e=>setLang(e.target.value);
+let LAB=-1;
+function pintaLibros(){const w=WEB[LANG],f=(a,b)=>D.slice(a,b).map((x,i)=>`<details data-b="${a+i}"${a+i===B?' open':''}><summary>${x[0]}</summary><div class="caps"></div></details>`).join('');
+  $('libros').innerHTML=`<h2>${w.at}</h2>${f(0,39)}<h2>${w.nt}</h2>${f(39,66)}`;LAB=-1;
+  $('libros').querySelectorAll('details').forEach(d=>{const p=()=>{const b=+d.dataset.b;if(d.open&&!d.querySelector('a'))d.querySelector('.caps').innerHTML=D[b][1].map((_,i)=>`<a href="#leer/${b+1}/${i+1}">${i+1}</a>`).join('');marca()};d.addEventListener('toggle',p);p()})}
+function marca(){$('libros').querySelectorAll('[aria-current]').forEach(a=>a.removeAttribute('aria-current'));const a=$('libros').querySelector('a[href="'+dir()+'"]');if(a)a.setAttribute('aria-current','page')}
+function pintaWeb(){document.title=D[B][0]+' '+(C+1)+' - '+SITIO;
+  if(LAB!==B){LAB=B;$('libros').querySelectorAll('details').forEach(d=>d.open=+d.dataset.b===B);const d=$('libros').querySelector('details[data-b="'+B+'"]');if(d){const s=$('libros');s.scrollTop=d.offsetTop-s.offsetTop-60}}
+  setTimeout(marca,30);
+  const l=(b,c,t)=>`<a href="#leer/${b+1}/${c+1}">${t(D[b][0]+' '+(c+1))}</a>`,n=D[B][1].length;
+  const an=C>0?[B,C-1]:B>0?[B-1,D[B-1][1].length-1]:null,si=C<n-1?[B,C+1]:B<65?[B+1,0]:null;
+  $('sigue').innerHTML=(an?l(an[0],an[1],x=>'← '+x):'<span></span>')+(si?l(si[0],si[1],x=>x+' →'):'')}
+{const a=openSheet;openSheet=function(v,s){$('dp').classList.remove('show');a(v,s);if(innerWidth>1099)$('lado').scrollTop=0}}
+{const a=showDef;showDef=function(...x){if($('sheet').classList.contains('show'))closeSheet();a(...x)}}
+try{const p=(localStorage.getItem('b7p')||'0,0').split(',');B=+p[0]||0;C=+p[1]||0}catch(e){}
+applyLang();
+loadBible(()=>{if(!D[B]||!D[B][1][C]){B=0;C=0}fill();pintaLibros();route()});
+</script>
+</body>
+</html>
