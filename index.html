@@ -564,7 +564,7 @@ HELP.pd=['Woo eena dise App brukt','Bibel met de säwen Jebieta · DESPERTAR',[
 ['12. Trigj','Om von irjentwua wada no däm Läsen to komen, bruck däm Telefon sien “Trigj”.'],
 ['13. Dise Bibel es noch een Proow','De plautdietsche Tekjst es met däm Komputa jeschräwen worden un mott noch von Mensche, dee goot Plautdietsch räden, jeläst un trajchtjemoakt woaren. Wan du eenen Fäla finjst, schriew die daut opp.']]];
 const NT_PD='De Uastekjst un de Strong-Nummasch sent von STEP Bible (Tyndale House, Cambridge), www.STEPBible.org, CC BY 4.0. Dise Bibel es de easchte Proow un mott noch von Plautdietsche jeprooft woaren.';
-function pdWhy(j,x){for(let b=0;b<j.length;b++)j[b][1].forEach((c,ci)=>{const s=x&&x.C[b]&&x.C[b][ci];const w=WHY_PD.map(y=>y&&(s?y+' En dit Kapitel: '+s:y));for(const v of c)for(const g of v[1])if(typeof g!=='string')g[2]=w[g[0]]})}
+function pdWhy(j,x){for(let b=0;b<j.length;b++)j[b][1].forEach((c,ci)=>{const s=x&&x.C[b]&&x.C[b][ci];const w=WHY_PD.map(y=>y&&(s?y+' En dit Kapitel: '+s:y));for(const v of c)for(const g of v[1])if(typeof g!=='string'&&!g[2])g[2]=w[g[0]]})}
 /* ===== fin Plautdietsch ===== */
 function applyLang(){
   document.documentElement.lang=LANG==='pt'?'pt-BR':LANG==='pd'?'pdt':LANG;
